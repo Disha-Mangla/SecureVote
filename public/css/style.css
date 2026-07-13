@@ -1,0 +1,336 @@
+/* ===========================GOOGLE FONTS=========================== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===========================CSS VARIABLES=========================== */
+:root {
+    --primary-color: #1F5E43;
+    --secondary-color: #F8F6F1;
+    --accent-color: #C58B2A;
+    --text-color: #2E2E2E;
+    --white: #FFFFFF;
+}
+
+/* ===========================RESET=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===========================GLOBAL STYLING=========================== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--secondary-color);
+    color: var(--text-color);
+}
+
+/* ===========================NAVIGATION BAR=========================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 90px;
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+/* ===========================LOGO=========================== */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.logo:hover .logo-icon {
+    transform: rotate(-360deg);
+}
+
+.logo h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--primary-color);
+    font-size: 2rem;
+}
+
+.logo-icon {
+    font-size: 2.3rem;
+    color: var(--primary-color);
+    transition: 0.3s ease;
+
+}
+
+
+/* ===========================NAVIGATION LINKS=========================== */
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.active {
+    color: var(--primary-color) !important;
+}
+
+/* ===========================LANGUAGE BUTTON=========================== */
+
+.language {
+    border: 2px solid var(--primary-color);
+    padding: 10px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.language:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.login-btn {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: 11px;
+}
+
+.register-btn {
+    text-decoration: none;
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 30px;
+}
+
+/* ===========================HERO SECTION=========================== */
+
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:calc(100vh - 90px);
+    padding:0px 80px 40px;
+    position:relative;
+    overflow:hidden;
+    gap:40px;
+}
+
+.hero-content{
+    flex:1;
+    max-width:600px;
+    position:relative;
+    z-index:2;
+    animation:fadeUp 1.2s ease;
+}
+
+.hero-image{
+    flex:1;
+    display:flex;
+    justify-content:flex-end;
+    align-items:flex-end;
+    position:relative;
+    z-index:1;
+    animation:fadeImage 1.5s ease;
+}
+
+/* ===========================HERO BUTTONS=========================== */
+
+.hero-buttons {
+    display: flex;
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #174a34;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(31, 94, 67, 0.35);
+}
+
+.btn-secondary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* ===========================TAGLINE=========================== */
+
+.tagline {
+    display: inline-block;
+    background: #e8f3ed;
+    color: var(--primary-color);
+    padding: 10px 22px;
+    border-radius: 40px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    line-height: 1.1;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--accent-color);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    line-height: 2;
+    max-width: 520px;
+    margin-bottom: 40px;
+}
+
+.hero-text {
+    margin-top: 25px;
+}
+
+.trust-badges{
+    display:flex;
+    gap:15px;
+    margin-bottom:35px;
+    flex-wrap:wrap;
+}
+
+.badge{
+    background:#E8F4EE;
+    color:var(--primary-color);
+    padding:12px 22px;
+    border-radius:50px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+    font-size:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,.04);
+}
+
+.hero-image img {
+    width: 155%;
+    max-width: none;
+
+    opacity: 0.40;
+    filter: grayscale(100%);
+
+    user-select: none;
+    pointer-events: none;
+
+    transform: translateX(180px) translateY(15px);
+}
+
+/* =========================== SOFT GREEN GLOW =========================== */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -230px;
+    bottom: -120px;
+    width: 760px;
+    height: 760px;
+    background: rgba(31, 94, 67, 0.05);
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+}
+
+/* =========================== IMAGE LOAD ANIMATION =========================== */
+
+@keyframes fadeImage {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================== TEXT ANIMATION =========================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
