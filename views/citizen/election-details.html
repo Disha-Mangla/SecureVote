@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Details | SecureVote</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <style>
+    body { margin:0; background:linear-gradient(135deg,#f8f5ff 0%,#fdf7ea 100%); font-family:Inter,Segoe UI,sans-serif; color:#1f2937; }
+    .page-shell { max-width: 1100px; margin:0 auto; padding:32px 20px 60px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; }
+    .page-title { font-size: 28px; font-weight: 800; margin:0; }
+    .page-subtitle { color:#6b7280; margin:6px 0 0; }
+    .nav-link { text-decoration:none; color:#4b5563; background:#fff; padding:10px 14px; border-radius:999px; border:1px solid #e5e7eb; font-weight:600; }
+    .panel { background:#fff; border:1px solid #ece7ff; border-radius:24px; padding:24px; box-shadow:0 10px 30px rgba(124,58,237,.06); margin-bottom:18px; }
+    .badge { padding:7px 12px; border-radius:999px; font-size:12px; font-weight:700; text-transform:uppercase; display:inline-block; }
+    .badge.live { background:#dcfce7; color:#166534; }
+    .badge.upcoming { background:#fef3c7; color:#92400e; }
+    .badge.completed { background:#e0e7ff; color:#3730a3; }
+    .candidate-list { display:grid; gap:12px; }
+    .candidate-item { border:1px solid #e5e7eb; border-radius:16px; padding:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 14px; border:none; border-radius:12px; font-weight:700; text-decoration:none; cursor:pointer; }
+    .btn-primary { background:#7c3aed; color:#fff; }
+    .btn-secondary { background:#f3f4f6; color:#374151; }
+    .pill { color:#6b7280; background:#f9fafb; padding:7px 10px; border-radius:999px; display:inline-block; margin-top:6px; }
+    .result-row { display:flex; align-items:center; gap:10px; margin-top:10px; }
+    .bar { flex:1; height:10px; background:#f3f4f6; border-radius:999px; overflow:hidden; }
+    .bar > span { display:block; height:100%; background:linear-gradient(90deg,#7c3aed,#a78bfa); border-radius:999px; }
+    .empty-state { padding:18px 0 0; color:#6b7280; }
+    .loading-state { display:flex; align-items:center; gap:10px; color:#7c3aed; }
+    label { display:flex; align-items:center; gap:10px; width:100%; }
+    @media (max-width:650px){ .topbar{flex-direction:column;align-items:flex-start;} }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="topbar">
+      <div>
+        <h1 class="page-title">Election Details</h1>
+        <p class="page-subtitle">Review the election, candidates, and results in one place.</p>
+      </div>
+      <a class="nav-link" href="/citizen/elections"><i class="fa-solid fa-arrow-left"></i> Back to Elections</a>
+    </div>
+
+    <div id="electionPanel" class="panel"></div>
+    <div id="candidatesPanel" class="panel"></div>
+    <div id="resultsPanel" class="panel"></div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!token || !user) {
+      window.location.href = '/citizen/login';
+    } else if (user.role !== 'citizen') {
+      window.location.href = '/admin/dashboard';
+    }
+
+    const electionId = window.location.pathname.split('/').filter(Boolean).pop();
+    const electionPanel = document.getElementById('electionPanel');
+    const candidatesPanel = document.getElementById('candidatesPanel');
+    const resultsPanel = document.getElementById('resultsPanel');
+
+    async function api(path, options = {}) {
+      const res = await fetch(path, { headers: { Authorization: `Bearer ${token}`, ...(options.headers || {}) }, ...options });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Request failed');
+      return data;
+    }
+
+    async function loadElectionData() {
+      electionPanel.innerHTML = '<div class="loading-state"><i class="fa-solid fa-spinner fa-pulse"></i><span>Loading election...</span></div>';
+      candidatesPanel.innerHTML = '<div class="loading-state"><i class="fa-solid fa-spinner fa-pulse"></i><span>Loading candidates...</span></div>';
+      resultsPanel.innerHTML = '<div class="loading-state"><i class="fa-solid fa-spinner fa-pulse"></i><span>Loading results...</span></div>';
+
+      try {
+        const [electionData, candidatesData, eligibilityData, resultsData] = await Promise.all([
+          api(`/api/elections/${electionId}`),
+          api(`/api/elections/${electionId}/candidates`),
+          api(`/api/analytics/eligibility/${electionId}`),
+          api(`/api/elections/${electionId}/results`)
+        ]);
+
+        const election = electionData.election;
+        const now = new Date();
+        const status = new Date(election.endDate) < now ? 'completed' : new Date(election.startDate) > now ? 'upcoming' : 'live';
+        const badgeClass = status === 'live' ? 'live' : status === 'upcoming' ? 'upcoming' : 'completed';
+        const startDate = new Date(election.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        const endDate = new Date(election.endDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        electionPanel.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:16px; align-items:flex-start; flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0 0 8px; font-size:24px;">${election.title}</h2>
+              <p style="margin:0 0 10px; color:#6b7280;">${election.description || 'No description provided.'}</p>
+              <div class="pill"><i class="fa-regular fa-calendar"></i> ${startDate} to ${endDate}</div>
+            </div>
+            <span class="badge ${badgeClass}">${status}</span>
+          </div>`;
+
+        if (candidatesData.candidates?.length) {
+          candidatesPanel.innerHTML = `
+            <h3 style="margin-top:0;">Candidates</h3>
+            <form id="voteForm" class="candidate-list">
+              ${candidatesData.candidates.map((candidate) => `
+                <label class="candidate-item">
+                  <div>
+                    <strong>${candidate.name}</strong><br />
+                    <span class="pill">${candidate.party || 'Independent'}</span>
+                  </div>
+                  <input type="radio" name="candidate" value="${candidate._id}" />
+                </label>
+              `).join('')}
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+                <button class="btn btn-primary" type="submit" ${!eligibilityData.eligible ? 'disabled' : ''}><i class="fa-solid fa-check"></i> Cast Vote</button>
+                <a class="btn btn-secondary" href="/citizen/my-votes"><i class="fa-solid fa-list"></i> My Votes</a>
+              </div>
+            </form>
+            ${!eligibilityData.eligible ? `<div class="empty-state"><i class="fa-solid fa-shield-halved"></i> You are not currently eligible to vote in this election.</div>` : ''}`;
+
+          document.getElementById('voteForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const selected = document.querySelector('input[name="candidate"]:checked');
+            if (!selected) {
+              alert('Please choose a candidate first.');
+              return;
+            }
+            try {
+              const res = await fetch(`/api/elections/${electionId}/vote`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                body: JSON.stringify({ candidateId: selected.value })
+              });
+              const data = await res.json();
+              if (!res.ok) throw new Error(data.message || 'Unable to cast vote');
+              alert('Vote cast successfully!');
+              loadElectionData();
+            } catch (error) {
+              alert(error.message);
+            }
+          });
+        } else {
+          candidatesPanel.innerHTML = '<div class="empty-state"><h3>No candidates yet</h3><p>This election does not have candidates listed yet.</p></div>';
+        }
+
+        if (resultsData.results?.length) {
+          resultsPanel.innerHTML = `
+            <h3 style="margin-top:0;">Live Results</h3>
+            ${resultsData.results.map((result) => `
+              <div style="margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; gap:10px; margin-bottom:6px;">
+                  <strong>${result.name}</strong>
+                  <span>${result.votes} vote${result.votes !== 1 ? 's' : ''}</span>
+                </div>
+                <div class="bar"><span style="width:${Math.max(result.percentage, 4)}%"></span></div>
+                <small style="color:#6b7280;">${result.percentage}%</small>
+              </div>
+            `).join('')}
+          `;
+        } else {
+          resultsPanel.innerHTML = '<div class="empty-state"><h3>No results yet</h3><p>Results will appear once votes are counted.</p></div>';
+        }
+      } catch (error) {
+        electionPanel.innerHTML = `<div class="empty-state"><h3>Unable to load election</h3><p>${error.message}</p></div>`;
+        candidatesPanel.innerHTML = '';
+        resultsPanel.innerHTML = '';
+      }
+    }
+
+    loadElectionData();
+  </script>
+</body>
+</html>

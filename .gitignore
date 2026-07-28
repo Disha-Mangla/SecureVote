@@ -1,0 +1,18 @@
+# 🔒 Environment variables (contains secrets!)
+.env
+
+# 📦 Node modules (reinstalled with npm install)
+node_modules/
+
+# 🖼️ OS files
+.DS_Store
+Thumbs.db
+
+# 📝 Server logs
+server.log
+
+# 🚫 Windows reserved device names (can accidentally get created)
+nul
+CON
+PRN
+AUX

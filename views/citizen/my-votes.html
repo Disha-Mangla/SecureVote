@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Votes | SecureVote</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <style>
+    body { margin:0; background:linear-gradient(135deg,#f8f5ff 0%,#fdf2f8 100%); font-family:Inter,Segoe UI,sans-serif; color:#1f2937; }
+    .page-shell { max-width: 1100px; margin:0 auto; padding:32px 20px 60px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; }
+    .page-title { font-size:28px; font-weight:800; margin:0; }
+    .page-subtitle { color:#6b7280; margin:6px 0 0; }
+    .nav-link { text-decoration:none; color:#4b5563; background:#fff; padding:10px 14px; border-radius:999px; border:1px solid #e5e7eb; font-weight:600; }
+    .list { display:grid; gap:14px; }
+    .vote-card { background:#fff; border:1px solid #ece7ff; border-radius:20px; padding:18px; box-shadow:0 10px 30px rgba(124,58,237,.06); }
+    .pill { display:inline-block; background:#f3f4f6; color:#374151; padding:7px 10px; border-radius:999px; margin-top:6px; font-size:12px; font-weight:600; }
+    .empty-state { background:#fff; border:1px dashed #d1d5db; border-radius:20px; padding:24px; text-align:center; color:#6b7280; }
+    .loading-state { display:flex; align-items:center; gap:10px; color:#7c3aed; background:#fff; border:1px solid #ece7ff; border-radius:20px; padding:24px; }
+    @media (max-width:650px){ .topbar{flex-direction:column;align-items:flex-start;} }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="topbar">
+      <div>
+        <h1 class="page-title">My Votes</h1>
+        <p class="page-subtitle">Review the elections you have participated in and your selected candidates.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="nav-link" href="/citizen/dashboard">Dashboard</a>
+        <a class="nav-link" href="/citizen/elections">Elections</a>
+        <a class="nav-link" href="/citizen/announcements">Announcements</a>
+      </div>
+    </div>
+    <div id="votesList" class="list"></div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!token || !user) {
+      window.location.href = '/citizen/login';
+    } else if (user.role !== 'citizen') {
+      window.location.href = '/admin/dashboard';
+    }
+
+    const container = document.getElementById('votesList');
+
+    async function loadVotes() {
+      container.innerHTML = '<div class="loading-state"><i class="fa-solid fa-spinner fa-pulse"></i><span>Loading your votes...</span></div>';
+      try {
+        const res = await fetch('/api/votes/mine', { headers: { Authorization: `Bearer ${token}` } });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Unable to load your votes');
+
+        const votes = data.votes || [];
+        if (!votes.length) {
+          container.innerHTML = '<div class="empty-state"><h3>No votes recorded yet</h3><p>Your voted elections will appear here once you participate.</p></div>';
+          return;
+        }
+
+        container.innerHTML = votes.map((vote) => `
+          <article class="vote-card">
+            <h3 style="margin:0 0 6px;">${vote.election?.title || 'Election'}</h3>
+            <p style="margin:0; color:#6b7280;">Candidate: <strong>${vote.candidate?.name || 'N/A'}</strong></p>
+            <div class="pill">Party: ${vote.candidate?.party || 'Independent'}</div>
+            <div class="pill">Voted on: ${new Date(vote.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+          </article>
+        `).join('');
+      } catch (error) {
+        container.innerHTML = `<div class="empty-state"><h3>Unable to load your votes</h3><p>${error.message}</p></div>`;
+      }
+    }
+
+    loadVotes();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SecureVote</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/images/logo.png">
+    <style>
+        /* ════════════════════════════════════════ */
+        /* 🎨 ADMIN DASHBOARD STYLES                */
+        /* ════════════════════════════════════════ */
+
+        .page-container {
+            padding: 40px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        .page-header .header-actions {
+            display: flex;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .page-header .header-actions a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary-action {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary-action:hover {
+            background: #174a34;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(31, 94, 67, .25);
+        }
+
+        .btn-secondary-action {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary-action:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ─── Stats Grid ───────────────────────── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 28px 24px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+            text-align: center;
+            transition: .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .stat-card:nth-child(1)::before { background: var(--primary-color); }
+        .stat-card:nth-child(2)::before { background: var(--accent-color); }
+        .stat-card:nth-child(3)::before { background: #28a745; }
+        .stat-card:nth-child(4)::before { background: #ffc107; }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .1);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .stat-card:nth-child(1) i { color: var(--primary-color); }
+        .stat-card:nth-child(2) i { color: var(--accent-color); }
+        .stat-card:nth-child(3) i { color: #28a745; }
+        .stat-card:nth-child(4) i { color: #ffc107; }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 4px;
+        }
+
+        .stat-card:nth-child(1) h3 { color: var(--primary-color); }
+        .stat-card:nth-child(2) h3 { color: var(--accent-color); }
+        .stat-card:nth-child(3) h3 { color: #28a745; }
+        .stat-card:nth-child(4) h3 { color: #ffc107; }
+
+        .stat-card p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .stat-card .stat-change {
+            font-size: 11px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        /* ─── Section Title ────────────────────── */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .section-title a {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .section-title a:hover {
+            text-decoration: underline;
+        }
+
+        /* ─── Election Cards ────────────────────── */
+        .elections-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .election-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px 26px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+            border-left: 5px solid #ddd;
+            transition: .3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .election-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+        }
+
+        .election-card.status-active { border-left-color: #28a745; }
+        .election-card.status-upcoming { border-left-color: #ffc107; }
+        .election-card.status-completed { border-left-color: #6c757d; }
+
+        .election-info { flex: 1; }
+
+        .election-info h4 {
+            font-size: 1.05rem;
+            color: var(--text-color);
+            margin-bottom: 4px;
+        }
+
+        .election-info .election-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .election-info .election-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .election-info .election-meta i {
+            color: var(--primary-color);
+            width: 14px;
+            font-size: 11px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .status-badge.active { background: #d4edda; color: #155724; }
+        .status-badge.upcoming { background: #fff3cd; color: #856404; }
+        .status-badge.completed { background: #e2e3e5; color: #383d41; }
+
+        .election-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .election-actions a {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .election-actions .btn-view {
+            background: #e8f4ee;
+            color: var(--primary-color);
+        }
+
+        .election-actions .btn-view:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .election-actions .btn-results {
+            background: #e8edf4;
+            color: #375a7f;
+        }
+
+        .election-actions .btn-results:hover {
+            background: #375a7f;
+            color: white;
+        }
+
+        /* ─── Quick Action Cards ───────────────── */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .quick-action {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+            transition: .3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .quick-action:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .1);
+        }
+
+        .quick-action i {
+            font-size: 2.5rem;
+            margin-bottom: 14px;
+            color: var(--primary-color);
+        }
+
+        .quick-action h4 {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 4px;
+        }
+
+        .quick-action p {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* ─── Loading ───────────────────────────── */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        /* ─── Empty State ───────────────────────── */
+        .empty-state {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: #ddd;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* ─── Toast ─────────────────────────────── */
+        .toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 15px 40px rgba(31, 94, 67, .25);
+            z-index: 9999;
+            transform: translateX(120%);
+            transition: .4s cubic-bezier(.4, 0, .2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show { transform: translateX(0); }
+        .toast.error { background: #dc3545; }
+
+        /* ─── Responsive ────────────────────────── */
+        @media(max-width: 900px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .quick-actions { grid-template-columns: 1fr; }
+            .page-container { padding: 30px 24px; }
+        }
+
+        @media(max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .election-card { flex-direction: column; align-items: flex-start; }
+            .election-actions { align-self: flex-end; }
+            .page-header .header-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── Navigation ─────────────────────────── -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="/images/logo.png" alt="SecureVote Logo" class="logo-image">
+            <h2>Secure<span>Vote</span>
+                <span style="font-size:0.6rem; background:#c58b2a; color:white; padding:2px 10px; border-radius:20px; margin-left:8px;">ADMIN</span>
+            </h2>
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/admin/dashboard" class="active">Dashboard</a></li>
+                <li><a href="/admin/elections">Manage Elections</a></li>
+                <li><a href="#" id="resultsLink">Results</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-buttons">
+            <span id="userName" style="font-weight:600; color:var(--primary-color);"></span>
+            <a href="#" id="logoutBtn" class="register-btn" style="background:#dc3545;">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </header>
+
+    <!-- ─── Page Content ────────────────────────── -->
+    <div class="page-container">
+
+        <!-- Header -->
+        <div class="page-header">
+            <h1>🏛️ Admin Dashboard</h1>
+            <p>Manage elections, candidates, and monitor voting activity from one place.</p>
+            <div class="header-actions">
+                <a href="/admin/elections" class="btn-primary-action">
+                    <i class="fa-solid fa-plus"></i> Manage Elections
+                </a>
+                <a href="/admin/elections" class="btn-secondary-action">
+                    <i class="fa-solid fa-users"></i> Manage Candidates
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <i class="fa-solid fa-vote-yea"></i>
+                <h3 id="statElections">—</h3>
+                <p>Total Elections</p>
+                <div class="stat-change" id="statActiveElections" style="color:var(--primary-color);"></div>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-users"></i>
+                <h3 id="statCandidates">—</h3>
+                <p>Total Candidates</p>
+                <div class="stat-change" style="color:var(--accent-color);">Across all elections</div>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-check-circle"></i>
+                <h3 id="statVotes">—</h3>
+                <p>Votes Cast</p>
+                <div class="stat-change" style="color:#28a745;" id="statTotalVotes"></div>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <h3 id="statActive">—</h3>
+                <p>Active Now</p>
+                <div class="stat-change" style="color:#ffc107;" id="statUpcoming"></div>
+            </div>
+        </div>
+
+        <!-- Recent Elections -->
+        <div class="section-title">
+            <h2>📋 Recent Elections</h2>
+            <a href="/admin/elections">View All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div id="electionsList">
+            <div class="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Loading elections...</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <a href="/admin/elections" class="quick-action">
+                <i class="fa-solid fa-ballot"></i>
+                <h4>Create Election</h4>
+                <p>Set up a new election with dates and candidates</p>
+            </a>
+            <a href="/admin/elections" class="quick-action">
+                <i class="fa-solid fa-user-plus"></i>
+                <h4>Add Candidates</h4>
+                <p>Register candidates for active elections</p>
+            </a>
+            <a href="#" id="viewResultsAction" class="quick-action">
+                <i class="fa-solid fa-chart-bar"></i>
+                <h4>View Results</h4>
+                <p>See live results and voter turnout for completed elections</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+    <!-- 📊 RESULTS MODAL                          -->
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+    <style>
+        .vote-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .5);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn .3s ease;
+        }
+
+        .vote-modal-overlay.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .vote-modal-box {
+            background: white;
+            border-radius: 24px;
+            padding: 36px;
+            width: 560px;
+            max-width: 92vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .2);
+            animation: slideUp .35s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .vote-modal-box h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .vote-modal-box .modal-sub {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .result-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            margin-bottom: 8px;
+            border-radius: 14px;
+            background: #f8f9fa;
+            transition: .3s;
+        }
+
+        .result-bar.winner {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+        }
+
+        .result-bar .rb-symbol {
+            font-size: 1.8rem;
+            width: 44px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .result-bar .rb-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .result-bar .rb-info h4 {
+            font-size: 14px;
+            color: var(--text-color);
+            margin-bottom: 2px;
+        }
+
+        .result-bar .rb-info p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .result-bar .rb-track {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .result-bar .rb-track .bar-bg {
+            height: 8px;
+            background: #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .result-bar .rb-track .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+            background: var(--primary-color);
+        }
+
+        .result-bar.winner .rb-track .bar-fill { background: #ffc107; }
+
+        .result-bar .rb-votes {
+            text-align: right;
+            flex-shrink: 0;
+            min-width: 50px;
+        }
+
+        .result-bar .rb-votes .votes-num {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .result-bar .rb-votes .votes-pct {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .result-bar.winner .rb-votes .votes-num { color: #856404; }
+
+        .winner-announce {
+            text-align: center;
+            padding: 16px;
+            margin-bottom: 16px;
+            background: #fff3cd;
+            border-radius: 16px;
+            border: 2px solid #ffc107;
+        }
+
+        .winner-announce .crown { font-size: 2.5rem; }
+        .winner-announce h4 { color: #856404; font-size: 16px; margin-top: 6px; }
+
+        .results-summary {
+            text-align: center;
+            padding: 12px 0;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .results-summary strong { color: var(--text-color); }
+
+        .election-picker {
+            margin-bottom: 20px;
+        }
+
+        .election-picker select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e5e5e5;
+            border-radius: 14px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            background: white;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .election-picker select:focus {
+            border-color: var(--primary-color);
+        }
+
+        .btn-back {
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            transition: .3s;
+            background: #f0f0f0;
+            color: #666;
+            width: 100%;
+        }
+
+        .btn-back:hover { background: #e0e0e0; }
+    </style>
+
+    <div class="vote-modal-overlay" id="resultsModal">
+        <div class="vote-modal-box">
+            <h2>📊 Election Results</h2>
+            <p class="modal-sub">Select an election to view its results.</p>
+
+            <div class="election-picker">
+                <select id="resultsElectionSelect">
+                    <option value="">— Select an election —</option>
+                </select>
+            </div>
+
+            <div id="resultsContainer">
+                <div class="empty-state" style="padding:20px;">
+                    <i class="fa-solid fa-chart-simple" style="font-size:2rem;"></i>
+                    <p style="font-size:13px;">Select an election above to view results.</p>
+                </div>
+            </div>
+
+            <div style="margin-top:20px; display:flex; gap:12px;">
+                <a href="#" class="btn-back" id="exportResultsBtn" style="flex:1; background:var(--primary-color); color:white; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px;" target="_blank">
+                    <i class="fa-solid fa-download"></i> Download CSV
+                </a>
+                <button class="btn-back" onclick="closeResultsModal()" style="flex:1;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+    <!-- 📊 ANALYTICS SECTION                    -->
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+    <style>
+        .analytics-section {
+            background: white;
+            border-radius: 18px;
+            padding: 28px 32px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        .analytics-section .section-title {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .analytics-section .section-title h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        .analytics-section .section-title .analytics-summary {
+            display: flex;
+            gap: 20px;
+        }
+        .analytics-section .section-title .analytics-summary span {
+            font-size: 13px;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .analytics-section .section-title .analytics-summary strong {
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .chart-container {
+            position: relative;
+            height: 200px;
+        }
+        .turnout-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .turnout-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .turnout-row .tr-label {
+            font-size: 12px;
+            color: #555;
+            width: 40%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .turnout-row .tr-bar {
+            flex: 1;
+            height: 22px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+        .turnout-row .tr-bar .tr-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--primary-color), #2B8058);
+            transition: width 1.5s ease;
+            min-width: 4px;
+        }
+        .turnout-row .tr-pct {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-color);
+            width: 44px;
+            text-align: right;
+        }
+        .audit-section {
+            background: white;
+            border-radius: 18px;
+            padding: 28px 32px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+            margin-bottom: 50px;
+        }
+        .audit-section .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .audit-section .section-title h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        .audit-section .section-title .audit-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-export-sm {
+            padding: 8px 16px;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            background: white;
+            color: var(--primary-color);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-export-sm:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        .btn-export-sm.danger {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+        .btn-export-sm.danger:hover {
+            background: #dc3545;
+            color: white;
+        }
+        .audit-list {
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        .audit-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .audit-item:last-child {
+            border-bottom: none;
+        }
+        .audit-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .audit-icon.create { background: #DCFCE7; color: #16A34A; }
+        .audit-icon.update { background: #DBEAFE; color: #2563EB; }
+        .audit-icon.delete { background: #FEE2E2; color: #DC2626; }
+        .audit-icon.add_candidate { background: #FEF3C7; color: #D97706; }
+        .audit-icon.delete_candidate { background: #FEE2E2; color: #DC2626; }
+        .audit-icon.update_candidate { background: #DBEAFE; color: #2563EB; }
+        .audit-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .audit-info .audit-action {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        .audit-info .audit-detail {
+            font-size: 11px;
+            color: #999;
+        }
+        .audit-time {
+            font-size: 11px;
+            color: #bbb;
+            flex-shrink: 0;
+        }
+        @media(max-width: 900px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+            .analytics-section .section-title {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+            .analytics-section .section-title .analytics-summary {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+
+    <!-- ─── Analytics Section ────────────────── -->
+    <div class="analytics-section">
+        <div class="section-title">
+            <h2>📊 Turnout Analytics</h2>
+            <div class="analytics-summary">
+                <span>🗳️ <strong id="analyticsVotes">0</strong> total votes</span>
+                <span>👥 <strong id="analyticsVoters">0</strong> registered voters</span>
+                <span>📈 <strong id="analyticsTurnout">0%</strong> turnout</span>
+            </div>
+        </div>
+        <div class="analytics-grid">
+            <div class="chart-container">
+                <canvas id="turnoutChart"></canvas>
+            </div>
+            <div class="turnout-breakdown" id="turnoutBreakdown">
+                <div style="text-align:center;color:#aaa;padding:20px;">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Loading analytics...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Audit Log Section ────────────────── -->
+    <div class="audit-section">
+        <div class="section-title">
+            <h2>📋 Recent Activity</h2>
+            <div class="audit-actions">
+                <a href="/api/exports/audit-logs" class="btn-export-sm" target="_blank" title="Download audit log CSV">
+                    <i class="fa-solid fa-download"></i> Export Audit Logs
+                </a>
+                <a href="/api/exports/voters" class="btn-export-sm danger" target="_blank" title="Download voter list CSV">
+                    <i class="fa-solid fa-download"></i> Export Voters
+                </a>
+            </div>
+        </div>
+        <div class="audit-list" id="auditList">
+            <div style="text-align:center;color:#aaa;padding:20px;">
+                <i class="fa-solid fa-spinner fa-spin"></i> Loading activity...
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ════════════════════════════════════════════
+        // 🔐 CHECK AUTH
+        // ════════════════════════════════════════════
+
+        const token = localStorage.getItem("token");
+        const user = JSON.parse(localStorage.getItem("user") || "null");
+
+        if (!token || !user) {
+            window.location.href = "/admin/login";
+        }
+
+        if (user.role !== "admin") {
+            window.location.href = "/citizen/dashboard";
+        }
+
+        document.getElementById("userName").textContent = `👋 ${user.name}`;
+
+        document.getElementById("logoutBtn").addEventListener("click", function(e) {
+            e.preventDefault();
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            window.location.href = "/";
+        });
+
+        // ════════════════════════════════════════════
+        // 🌐 API HELPER
+        // ════════════════════════════════════════════
+
+        async function apiCall(url, options = {}) {
+            const headers = {
+                "Content-Type": "application/json",
+                ...options.headers,
+                Authorization: `Bearer ${token}`,
+            };
+
+            const response = await fetch(url, { ...options, headers });
+
+            let data;
+            try {
+                data = await response.json();
+            } catch {
+                data = { message: "Unexpected server response" };
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || "Something went wrong");
+            }
+
+            return data;
+        }
+
+        // ════════════════════════════════════════════
+        // 🍞 TOAST
+        // ════════════════════════════════════════════
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "toast" + (isError ? " error" : "");
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3500);
+        }
+
+        // ════════════════════════════════════════════
+        // 📊 LOAD DASHBOARD DATA
+        // ════════════════════════════════════════════
+
+        let allElections = [];
+        let allCandidatesCache = {};
+        let allResultsCache = {};
+
+        async function loadDashboard() {
+            try {
+                // Load elections
+                const electionsData = await apiCall("/api/elections");
+                allElections = electionsData.elections || [];
+
+                // Update stats
+                updateStats(allElections);
+
+                // Load candidates and vote counts for each election
+                await loadDetailedStats(allElections);
+
+                // Render recent elections
+                renderElections(allElections);
+
+            } catch (error) {
+                document.getElementById("electionsList").innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-triangle-exclamation" style="color:#dc3545;"></i>
+                        <h3>Failed to load data</h3>
+                        <p>${error.message}</p>
+                        <button onclick="loadDashboard()" style="margin-top:16px; padding:10px 24px; border:2px solid var(--primary-color); border-radius:12px; background:white; color:var(--primary-color); font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif;">
+                            <i class="fa-solid fa-rotate"></i> Try Again
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function updateStats(elections) {
+            const now = new Date();
+            const totalElections = elections.length;
+            const activeElections = elections.filter(e =>
+                new Date(e.startDate) <= now && new Date(e.endDate) >= now
+            ).length;
+            const upcomingElections = elections.filter(e =>
+                new Date(e.startDate) > now
+            ).length;
+            const completedElections = elections.filter(e =>
+                new Date(e.endDate) < now
+            ).length;
+
+            document.getElementById("statElections").textContent = totalElections;
+            document.getElementById("statActive").textContent = activeElections;
+
+            document.getElementById("statActiveElections").textContent =
+                activeElections > 0
+                    ? `${activeElections} active now`
+                    : totalElections > 0 ? `${completedElections} completed, ${upcomingElections} upcoming` : "No elections yet";
+
+            document.getElementById("statUpcoming").textContent =
+                upcomingElections > 0
+                    ? `${upcomingElections} upcoming`
+                    : totalElections === 0 ? "Create one!" : "None upcoming";
+        }
+
+        async function loadDetailedStats(elections) {
+            let totalCandidates = 0;
+            let totalVotes = 0;
+
+            // Parallel loading for performance
+            const results = await Promise.all(elections.map(async (election) => {
+                try {
+                    const [candData, resultsData] = await Promise.all([
+                        apiCall(`/api/elections/${election._id}/candidates`),
+                        apiCall(`/api/elections/${election._id}/results`),
+                    ]);
+                    return {
+                        electionId: election._id,
+                        candidates: candData.candidates || [],
+                        results: resultsData,
+                    };
+                } catch (e) {
+                    return {
+                        electionId: election._id,
+                        candidates: [],
+                        results: null,
+                    };
+                }
+            }));
+
+            // Aggregate results
+            for (const r of results) {
+                allCandidatesCache[r.electionId] = r.candidates;
+                allResultsCache[r.electionId] = r.results;
+                totalCandidates += r.candidates.length;
+                totalVotes += r.results?.totalVotes || 0;
+            }
+
+            document.getElementById("statCandidates").textContent = totalCandidates;
+            document.getElementById("statVotes").textContent = totalVotes;
+            document.getElementById("statTotalVotes").textContent =
+                totalVotes > 0 ? `${totalVotes} total across all elections` : "No votes yet";
+
+            // Update results select dropdown
+            populateResultsSelect();
+        }
+
+        // ════════════════════════════════════════════
+        // 📋 RENDER ELECTIONS LIST
+        // ════════════════════════════════════════════
+
+        function renderElections(elections) {
+            const container = document.getElementById("electionsList");
+
+            // Show only latest 5
+            const recent = elections.slice(0, 5);
+
+            if (recent.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-ballot"></i>
+                        <h3>No Elections Yet</h3>
+                        <p>Create your first election to get started!</p>
+                        <a href="/admin/elections" style="display:inline-block; margin-top:16px; padding:12px 28px; background:var(--primary-color); color:white; border-radius:14px; text-decoration:none; font-weight:600;">
+                            <i class="fa-solid fa-plus"></i> Create Election
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="elections-list">';
+
+            recent.forEach(election => {
+                const now = new Date();
+                const startDate = new Date(election.startDate);
+                const endDate = new Date(election.endDate);
+
+                const isActive = startDate <= now && endDate >= now;
+                const isUpcoming = startDate > now;
+                const isCompleted = endDate < now;
+
+                const statusClass = isActive ? "active" : isUpcoming ? "upcoming" : "completed";
+
+                const startStr = startDate.toLocaleString("en-IN", {
+                    day: "numeric", month: "short", year: "numeric",
+                    hour: "2-digit", minute: "2-digit"
+                });
+                const endStr = endDate.toLocaleString("en-IN", {
+                    day: "numeric", month: "short", year: "numeric",
+                    hour: "2-digit", minute: "2-digit"
+                });
+
+                const candidates = allCandidatesCache[election._id] || [];
+                const results = allResultsCache[election._id];
+
+                html += `
+                    <div class="election-card status-${statusClass}">
+                        <div class="election-info">
+                            <h4>${election.title}</h4>
+                            <div class="election-meta">
+                                <span><i class="fa-regular fa-calendar"></i> ${startStr} — ${endStr}</span>
+                                <span><i class="fa-solid fa-users"></i> ${candidates.length} candidate${candidates.length !== 1 ? 's' : ''}</span>
+                                <span>
+                                    <span class="status-badge ${statusClass}">
+                                        <i class="${isActive ? 'fa-solid fa-play' : isUpcoming ? 'fa-solid fa-clock' : 'fa-solid fa-check-double'}"></i>
+                                        ${election.status}
+                                    </span>
+                                </span>
+                                ${results ? `<span><i class="fa-solid fa-vote-yea"></i> ${results.totalVotes} vote${results.totalVotes !== 1 ? 's' : ''}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="election-actions">
+                            <a href="/admin/elections" class="btn-view" title="Manage">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            ${isCompleted ? `<a href="#" class="btn-results" title="View Results" onclick="openResultsModal('${election._id}')">
+                                <i class="fa-solid fa-chart-bar"></i>
+                            </a>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // ════════════════════════════════════════════
+        // 📊 RESULTS MODAL
+        // ════════════════════════════════════════════
+
+        function populateResultsSelect() {
+            const select = document.getElementById("resultsElectionSelect");
+            const currentValue = select.value;
+
+            let html = '<option value="">— Select an election —</option>';
+            allElections.forEach(e => {
+                html += `<option value="${e._id}">${e.title} (${e.status})</option>`;
+            });
+
+            select.innerHTML = html;
+            if (currentValue && allElections.find(e => e._id === currentValue)) {
+                select.value = currentValue;
+            }
+        }
+
+        document.getElementById("resultsElectionSelect").addEventListener("change", function() {
+            const electionId = this.value;
+            if (electionId) {
+                loadResults(electionId);
+            } else {
+                document.getElementById("resultsContainer").innerHTML = `
+                    <div class="empty-state" style="padding:20px;">
+                        <i class="fa-solid fa-chart-simple" style="font-size:2rem;"></i>
+                        <p style="font-size:13px;">Select an election above to view results.</p>
+                    </div>
+                `;
+            }
+        });
+
+        document.getElementById("resultsLink").addEventListener("click", function(e) {
+            e.preventDefault();
+            openResultsModal(null);
+        });
+
+        document.getElementById("viewResultsAction").addEventListener("click", function(e) {
+            e.preventDefault();
+            openResultsModal(null);
+        });
+
+        function openResultsModal(electionId) {
+            document.getElementById("resultsModal").classList.add("active");
+            populateResultsSelect();
+
+            // Set the export button href
+            const exportBtn = document.getElementById("exportResultsBtn");
+            if (electionId) {
+                exportBtn.href = `/api/exports/results/${electionId}`;
+                exportBtn.style.display = "inline-flex";
+            }
+
+            if (electionId) {
+                document.getElementById("resultsElectionSelect").value = electionId;
+                loadResults(electionId);
+            } else {
+                // Find first completed election as default
+                const completed = allElections.find(e => e.status === "completed");
+                if (completed) {
+                    document.getElementById("resultsElectionSelect").value = completed._id;
+                    loadResults(completed._id);
+                } else {
+                    document.getElementById("resultsContainer").innerHTML = `
+                        <div class="empty-state" style="padding:20px;">
+                            <i class="fa-solid fa-chart-simple" style="font-size:2rem;"></i>
+                            <p style="font-size:13px;">No completed elections yet.</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        async function loadResults(electionId) {
+            const container = document.getElementById("resultsContainer");
+            container.innerHTML = `
+                <div class="loading" style="padding:20px;">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <p>Loading results...</p>
+                </div>
+            `;
+
+            try {
+                const data = await apiCall(`/api/elections/${electionId}/results`);
+
+                let html = "";
+
+                if (data.winner && data.totalVotes > 0) {
+                    html += `
+                        <div class="winner-announce">
+                            <div class="crown">👑</div>
+                            <h4>🏆 ${data.winner.name} is leading!</h4>
+                        </div>
+                    `;
+                }
+
+                data.results.forEach(r => {
+                    const isWinner = data.winner && r._id === data.winner._id;
+                    const barWidth = Math.max(r.percentage, 2);
+
+                    html += `
+                        <div class="result-bar ${isWinner ? 'winner' : ''}">
+                            <div class="rb-symbol">${r.symbol || "📋"}</div>
+                            <div class="rb-info">
+                                <h4>${r.name}</h4>
+                                <p>${r.party || "Independent"}</p>
+                            </div>
+                            <div class="rb-track">
+                                <div class="bar-bg">
+                                    <div class="bar-fill" style="width:${barWidth}%;"></div>
+                                </div>
+                            </div>
+                            <div class="rb-votes">
+                                <div class="votes-num">${r.votes}</div>
+                                <div class="votes-pct">${r.percentage}%</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                if (data.totalVotes === 0) {
+                    html += `
+                        <div class="empty-state" style="padding:20px;">
+                            <i class="fa-solid fa-chart-simple" style="font-size:2rem;"></i>
+                            <h3>No votes cast yet</h3>
+                            <p>Waiting for voters to participate.</p>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="results-summary">
+                        <strong>${data.totalVotes}</strong> total vote${data.totalVotes !== 1 ? 's' : ''} cast
+                        ${data.totalVotes > 0 ? ` · ${data.results.length} candidate${data.results.length !== 1 ? 's' : ''}` : ''}
+                    </div>
+                `;
+
+                container.innerHTML = html;
+
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding:20px;">
+                        <i class="fa-solid fa-triangle-exclamation" style="color:#dc3545; font-size:2rem;"></i>
+                        <h3>Failed to load results</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function closeResultsModal() {
+            document.getElementById("resultsModal").classList.remove("active");
+        }
+
+        document.getElementById("resultsModal").addEventListener("click", function(e) {
+            if (e.target === this) closeResultsModal();
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") closeResultsModal();
+        });
+
+        // ════════════════════════════════════════════
+        // 📊 LOAD ANALYTICS
+        // ════════════════════════════════════════════
+
+        async function loadAnalytics() {
+            try {
+                const data = await apiCall("/api/analytics/turnout");
+
+                document.getElementById("analyticsVotes").textContent = data.totalVotesCast;
+                document.getElementById("analyticsVoters").textContent = data.totalVoters;
+                document.getElementById("analyticsTurnout").textContent = data.overallTurnoutPercentage + "%";
+
+                const breakdown = document.getElementById("turnoutBreakdown");
+                let html = "";
+                data.elections.forEach(e => {
+                    const pct = Math.max(parseFloat(e.turnoutPercentage), 2);
+                    html += `
+                        <div class="turnout-row">
+                            <span class="tr-label" title="${e.title}">${e.title}</span>
+                            <div class="tr-bar">
+                                <div class="tr-fill" style="width:${pct}%;"></div>
+                            </div>
+                            <span class="tr-pct">${e.turnoutPercentage}%</span>
+                        </div>
+                    `;
+                });
+
+                if (data.elections.length === 0) {
+                    html = '<div style="text-align:center;color:#aaa;padding:20px;">No election data yet.</div>';
+                }
+                breakdown.innerHTML = html;
+
+                // Create Chart.js chart
+                const ctx = document.getElementById("turnoutChart").getContext("2d");
+                if (window.turnoutChartInstance) {
+                    window.turnoutChartInstance.destroy();
+                }
+                window.turnoutChartInstance = new Chart(ctx, {
+                    type: "doughnut",
+                    data: {
+                        labels: ["Votes Cast", "Not Voted Yet"],
+                        datasets: [{
+                            data: [data.totalVotesCast, Math.max(data.totalVoters - data.totalVotesCast, 0)],
+                            backgroundColor: ["#1F5E43", "#E5E7EB"],
+                            borderWidth: 0,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: { font: { family: "'Poppins', sans-serif", size: 11 }, padding: 12 }
+                            }
+                        },
+                        cutout: "60%",
+                    }
+                });
+
+            } catch (error) {
+                console.error("Analytics error:", error.message);
+            }
+        }
+
+        // ════════════════════════════════════════════
+        // 📋 LOAD AUDIT LOGS
+        // ════════════════════════════════════════════
+
+        async function loadAuditLogs() {
+            try {
+                const data = await apiCall("/api/analytics/audit-logs/recent");
+                const list = document.getElementById("auditList");
+
+                if (!data.logs || data.logs.length === 0) {
+                    list.innerHTML = '<div style="text-align:center;color:#aaa;padding:20px;"><i class="fa-solid fa-inbox"></i> No activity yet.</div>';
+                    return;
+                }
+
+                let html = "";
+                data.logs.forEach(log => {
+                    const actionType = log.action.split("_")[0];
+                    const iconClass = log.action.includes("create") ? "create" :
+                        log.action.includes("delete") ? "delete" :
+                        log.action.includes("update") ? "update" :
+                        log.action.includes("add") ? "add_candidate" :
+                        log.action.includes("remove") ? "delete_candidate" : "update";
+
+                    const iconMap = {
+                        create: "fa-solid fa-plus",
+                        delete: "fa-solid fa-trash",
+                        update: "fa-solid fa-pen",
+                        add_candidate: "fa-solid fa-user-plus",
+                        delete_candidate: "fa-solid fa-user-minus",
+                    };
+
+                    const time = new Date(log.createdAt).toLocaleString("en-IN", {
+                        day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
+                    });
+
+                    html += `
+                        <div class="audit-item">
+                            <div class="audit-icon ${iconClass}">
+                                <i class="${iconMap[iconClass] || "fa-solid fa-circle"}"></i>
+                            </div>
+                            <div class="audit-info">
+                                <div class="audit-action">${log.details || log.action}</div>
+                                <div class="audit-detail">by ${log.admin?.name || "Unknown"} · ${log.resourceType}</div>
+                            </div>
+                            <div class="audit-time">${time}</div>
+                        </div>
+                    `;
+                });
+
+                list.innerHTML = html;
+
+            } catch (error) {
+                document.getElementById("auditList").innerHTML =
+                    '<div style="text-align:center;color:#aaa;padding:20px;">Failed to load activity.</div>';
+            }
+        }
+
+        // ════════════════════════════════════════════
+        // 🚀 INIT
+        // ════════════════════════════════════════════
+
+        loadDashboard();
+
+        // Auto-refresh every 30 seconds
+        setInterval(loadDashboard, 30000);
+    </script>
+
+</body>
+
+</html>

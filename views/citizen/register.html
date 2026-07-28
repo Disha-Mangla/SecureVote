@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | SecureVote</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="icon" href="/images/logo.png">
+</head>
+
+<body>
+
+    <main class="login-page register-page-bg">
+
+        <section class="login-right register-right">
+            <div class="login-card register-card">
+
+                <!-- ⏺ Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-circle">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <span class="step-label">Personal</span>
+                    </div>
+                    <div class="step-line" data-step="1"></div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-circle">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <span class="step-label">Identity</span>
+                    </div>
+                    <div class="step-line" data-step="2"></div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-circle">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <span class="step-label">Address</span>
+                    </div>
+                    <div class="step-line" data-step="3"></div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-circle">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <span class="step-label">Password</span>
+                    </div>
+                    <div class="step-line" data-step="4"></div>
+                    <div class="step-item" data-step="5">
+                        <div class="step-circle">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <span class="step-label">Security</span>
+                    </div>
+                </div>
+
+                <form id="registerForm" novalidate>
+
+                    <!-- ════════════════════════════════════════ -->
+                    <!-- STEP 1 — PERSONAL DETAILS                -->
+                    <!-- ════════════════════════════════════════ -->
+                    <div class="step-content active" data-step="1">
+                        <div class="step-header">
+                            <h2>Create Your Account</h2>
+                            <p>Start your SecureVote registration.</p>
+                        </div>
+
+                        <div class="form-fields">
+                            <div class="input-group">
+                                <label for="name">Full Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input id="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="email">Email Address</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <input id="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="mobile">Mobile Number</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input id="mobile" type="tel" placeholder="Enter your mobile number" autocomplete="tel" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="dob">Date of Birth</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-calendar"></i>
+                                        <input id="dob" type="date" autocomplete="bday" required>
+                                    </div>
+                                    <span class="field-error"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="gender">Gender</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-venus-mars"></i>
+                                        <select id="gender" required>
+                                            <option value="" disabled selected>Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                            <option value="prefer-not-to-say">Prefer not to say</option>
+                                        </select>
+                                    </div>
+                                    <span class="field-error"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="login-button step-next" data-step="1">
+                            Continue <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- ════════════════════════════════════════ -->
+                    <!-- STEP 2 — IDENTITY DETAILS               -->
+                    <!-- ════════════════════════════════════════ -->
+                    <div class="step-content" data-step="2">
+                        <div class="step-header">
+                            <h2>Identity Verification</h2>
+                            <p>Help us verify your voter identity.</p>
+                        </div>
+
+                        <div class="form-fields">
+                            <div class="input-group">
+                                <label for="aadhaar">Aadhaar Number</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-fingerprint"></i>
+                                    <input id="aadhaar" type="text" placeholder="Enter 12-digit Aadhaar number" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="voterId">Voter ID Number</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-id-card"></i>
+                                    <input id="voterId" type="text" placeholder="Enter your Voter ID (EPIC)" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="state">State</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-map"></i>
+                                    <select id="state" required>
+                                        <option value="" disabled selected>Select your State</option>
+                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                        <option value="Assam">Assam</option>
+                                        <option value="Bihar">Bihar</option>
+                                        <option value="Chhattisgarh">Chhattisgarh</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Goa">Goa</option>
+                                        <option value="Gujarat">Gujarat</option>
+                                        <option value="Haryana">Haryana</option>
+                                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                        <option value="Jharkhand">Jharkhand</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Kerala">Kerala</option>
+                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                        <option value="Maharashtra">Maharashtra</option>
+                                        <option value="Manipur">Manipur</option>
+                                        <option value="Meghalaya">Meghalaya</option>
+                                        <option value="Mizoram">Mizoram</option>
+                                        <option value="Nagaland">Nagaland</option>
+                                        <option value="Odisha">Odisha</option>
+                                        <option value="Punjab">Punjab</option>
+                                        <option value="Rajasthan">Rajasthan</option>
+                                        <option value="Sikkim">Sikkim</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                        <option value="Telangana">Telangana</option>
+                                        <option value="Tripura">Tripura</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        <option value="Uttarakhand">Uttarakhand</option>
+                                        <option value="West Bengal">West Bengal</option>
+                                    </select>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="district">District</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-building"></i>
+                                        <input id="district" type="text" placeholder="Enter your district" required>
+                                    </div>
+                                    <span class="field-error"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="constituency">Constituency</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-landmark"></i>
+                                        <input id="constituency" type="text" placeholder="Enter your constituency" required>
+                                    </div>
+                                    <span class="field-error"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-buttons">
+                            <button type="button" class="login-button btn-secondary step-back" data-step="2">
+                                <i class="fa-solid fa-arrow-left"></i> Back
+                            </button>
+                            <button type="button" class="login-button step-next" data-step="2">
+                                Continue <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ════════════════════════════════════════ -->
+                    <!-- STEP 3 — ADDRESS DETAILS                -->
+                    <!-- ════════════════════════════════════════ -->
+                    <div class="step-content" data-step="3">
+                        <div class="step-header">
+                            <h2>Residential Address</h2>
+                            <p>Provide your current residential address.</p>
+                        </div>
+
+                        <div class="form-fields">
+                            <div class="input-group">
+                                <label for="houseNumber">House / Flat Number</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-hashtag"></i>
+                                    <input id="houseNumber" type="text" placeholder="e.g. 42, Green Apartments" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="street">Street / Area</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-road"></i>
+                                    <input id="street" type="text" placeholder="Enter street or locality" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="city">City / Town</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-city"></i>
+                                        <input id="city" type="text" placeholder="Enter your city" required>
+                                    </div>
+                                    <span class="field-error"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="stateAddr">State</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-map"></i>
+                                        <select id="stateAddr" required>
+                                            <option value="" disabled selected>Select State</option>
+                                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                            <option value="Assam">Assam</option>
+                                            <option value="Bihar">Bihar</option>
+                                            <option value="Chhattisgarh">Chhattisgarh</option>
+                                            <option value="Delhi">Delhi</option>
+                                            <option value="Goa">Goa</option>
+                                            <option value="Gujarat">Gujarat</option>
+                                            <option value="Haryana">Haryana</option>
+                                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                            <option value="Jharkhand">Jharkhand</option>
+                                            <option value="Karnataka">Karnataka</option>
+                                            <option value="Kerala">Kerala</option>
+                                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                            <option value="Maharashtra">Maharashtra</option>
+                                            <option value="Manipur">Manipur</option>
+                                            <option value="Meghalaya">Meghalaya</option>
+                                            <option value="Mizoram">Mizoram</option>
+                                            <option value="Nagaland">Nagaland</option>
+                                            <option value="Odisha">Odisha</option>
+                                            <option value="Punjab">Punjab</option>
+                                            <option value="Rajasthan">Rajasthan</option>
+                                            <option value="Sikkim">Sikkim</option>
+                                            <option value="Tamil Nadu">Tamil Nadu</option>
+                                            <option value="Telangana">Telangana</option>
+                                            <option value="Tripura">Tripura</option>
+                                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                            <option value="Uttarakhand">Uttarakhand</option>
+                                            <option value="West Bengal">West Bengal</option>
+                                        </select>
+                                    </div>
+                                    <span class="field-error"></span>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="pincode">Pincode</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <input id="pincode" type="text" placeholder="Enter 6-digit pincode" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="step-buttons">
+                            <button type="button" class="login-button btn-secondary step-back" data-step="3">
+                                <i class="fa-solid fa-arrow-left"></i> Back
+                            </button>
+                            <button type="button" class="login-button step-next" data-step="3">
+                                Continue <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ════════════════════════════════════════ -->
+                    <!-- STEP 4 — PASSWORD SETUP                  -->
+                    <!-- ════════════════════════════════════════ -->
+                    <div class="step-content" data-step="4">
+                        <div class="step-header">
+                            <h2>Set Your Password</h2>
+                            <p>Choose a strong password for your account.</p>
+                        </div>
+
+                        <div class="form-fields">
+                            <div class="input-group">
+                                <label for="password">Password</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input id="password" type="password" placeholder="Create a password (min 6 characters)" autocomplete="new-password" required>
+                                    <i class="fa-regular fa-eye toggle-password" data-target="password"></i>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input id="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" required>
+                                    <i class="fa-regular fa-eye toggle-password" data-target="confirmPassword"></i>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="step-buttons">
+                            <button type="button" class="login-button btn-secondary step-back" data-step="4">
+                                <i class="fa-solid fa-arrow-left"></i> Back
+                            </button>
+                            <button type="button" class="login-button step-next" data-step="4">
+                                Continue <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ════════════════════════════════════════ -->
+                    <!-- STEP 5 — SECURITY QUESTIONS              -->
+                    <!-- ════════════════════════════════════════ -->
+                    <div class="step-content" data-step="5">
+                        <div class="step-header">
+                            <h2>Set Security Questions</h2>
+                            <p>These will help you recover your account if you forget your password.</p>
+                        </div>
+
+                        <div class="form-fields">
+                            <div class="input-group">
+                                <label for="sq1">Security Question 1</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-question-circle"></i>
+                                    <select id="sq1" required>
+                                        <option value="" disabled selected>Select a question</option>
+                                        <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                                        <option value="What was the name of your first pet?">What was the name of your first pet?</option>
+                                        <option value="What city were you born in?">What city were you born in?</option>
+                                        <option value="What is the name of your favorite teacher?">What is the name of your favorite teacher?</option>
+                                        <option value="What was the make and model of your first car?">What was the make and model of your first car?</option>
+                                        <option value="What is your favorite book?">What is your favorite book?</option>
+                                        <option value="What is the name of the street you grew up on?">What is the name of the street you grew up on?</option>
+                                        <option value="Who is your favorite historical figure?">Who is your favorite historical figure?</option>
+                                    </select>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="sq1Answer">Your Answer</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-pen"></i>
+                                    <input id="sq1Answer" type="text" placeholder="Enter your answer" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="sq2">Security Question 2 <span style="color:#aaa;font-weight:400;">(choose a different one)</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-question-circle"></i>
+                                    <select id="sq2" required>
+                                        <option value="" disabled selected>Select a question</option>
+                                        <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                                        <option value="What was the name of your first pet?">What was the name of your first pet?</option>
+                                        <option value="What city were you born in?">What city were you born in?</option>
+                                        <option value="What is the name of your favorite teacher?">What is the name of your favorite teacher?</option>
+                                        <option value="What was the make and model of your first car?">What was the make and model of your first car?</option>
+                                        <option value="What is your favorite book?">What is your favorite book?</option>
+                                        <option value="What is the name of the street you grew up on?">What is the name of the street you grew up on?</option>
+                                        <option value="Who is your favorite historical figure?">Who is your favorite historical figure?</option>
+                                    </select>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="sq2Answer">Your Answer</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-pen"></i>
+                                    <input id="sq2Answer" type="text" placeholder="Enter your answer" required>
+                                </div>
+                                <span class="field-error"></span>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="termsCheck" required>
+                                    <span class="checkmark"></span>
+                                    I agree to the <a href="#">Terms &amp; Conditions</a>
+                                </label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="infoCheck" required>
+                                    <span class="checkmark"></span>
+                                    I confirm the information provided is correct.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Error message area -->
+                        <div id="errorMessage" style="display:none;"></div>
+
+                        <div class="step-buttons">
+                            <button type="button" class="login-button btn-secondary step-back" data-step="5">
+                                <i class="fa-solid fa-arrow-left"></i> Back
+                            </button>
+                            <button type="submit" class="login-button btn-submit">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                Create SecureVote Account
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <p class="signup-link">
+                    Already have an account?
+                    <a href="/citizen/login">Login Here</a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/register.js"></script>
+</body>
+
+</html>

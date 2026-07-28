@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Elections | SecureVote Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="icon" href="/images/logo.png">
+    <style>
+        /* ════════════════════════════════════════ */
+        /* 🎨 PAGE SPECIFIC STYLES                  */
+        /* ════════════════════════════════════════ */
+
+        .page-container {
+            padding: 40px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .page-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--primary-color);
+        }
+
+        .page-header p {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        /* ─── Create Button ─────────────────────── */
+        .btn-create {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: .3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-create:hover {
+            background: #174a34;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(31, 94, 67, .25);
+        }
+
+        /* ─── Modal / Overlay ───────────────────── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .4);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn .3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            width: 520px;
+            max-width: 92vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .2);
+            animation: slideUp .35s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-box h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+        }
+
+        .modal-box .modal-subtitle {
+            color: #888;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .modal-box .input-group {
+            margin-bottom: 18px;
+        }
+
+        .modal-box .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .modal-box .input-group input,
+        .modal-box .input-group textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #E5E5E5;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: .3s;
+            box-sizing: border-box;
+        }
+
+        .modal-box .input-group input:focus,
+        .modal-box .input-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(31, 94, 67, .1);
+        }
+
+        .modal-box .input-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-box .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: .3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-save {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #174a34;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        /* ─── Error Message ─────────────────────── */
+        .form-error {
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+            text-align: center;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        /* ─── Election Cards ────────────────────── */
+        .elections-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .election-card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px 32px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+            border-left: 5px solid #ddd;
+            transition: .3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .election-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        /* Status colors for the left border */
+        .election-card.status-active {
+            border-left-color: #28a745;
+        }
+        .election-card.status-upcoming {
+            border-left-color: #ffc107;
+        }
+        .election-card.status-completed {
+            border-left-color: #6c757d;
+        }
+
+        .election-info {
+            flex: 1;
+        }
+
+        .election-info h3 {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            margin-bottom: 6px;
+        }
+
+        .election-info .election-desc {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .election-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .election-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .election-meta i {
+            color: var(--primary-color);
+            width: 16px;
+        }
+
+        /* Status badge */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .status-badge.active {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-badge.upcoming {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-badge.completed {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        /* Action buttons on cards */
+        .election-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .election-actions button {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-edit {
+            background: #e8f4ee;
+            color: var(--primary-color);
+        }
+        .btn-edit:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-delete {
+            background: #fce8e8;
+            color: #dc3545;
+        }
+        .btn-delete:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-candidates {
+            background: #e8edf4;
+            color: #375a7f;
+        }
+        .btn-candidates:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* ─── Candidate List in Modal ──────────── */
+        .candidate-list {
+            margin: 20px 0;
+        }
+
+        .candidate-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 18px;
+            background: #f8f9fa;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            transition: .3s;
+            border: 2px solid transparent;
+        }
+
+        .candidate-item:hover {
+            border-color: var(--primary-color);
+            background: #f0f7f2;
+        }
+
+        .candidate-item .candidate-symbol {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .candidate-item .candidate-info {
+            flex: 1;
+        }
+
+        .candidate-item .candidate-info h4 {
+            font-size: 15px;
+            color: var(--text-color);
+            margin-bottom: 2px;
+        }
+
+        .candidate-item .candidate-info p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .candidate-item .candidate-remove {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            background: #fce8e8;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 14px;
+            transition: .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .candidate-item .candidate-remove:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .candidate-add-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 16px;
+        }
+
+        .candidate-add-form .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .candidate-add-form button {
+            grid-column: 1 / -1;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .candidate-add-form button:hover {
+            background: #174a34;
+        }
+
+        .candidate-add-form button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .candidate-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            margin: 16px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .candidate-empty {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+        }
+
+        .candidate-empty i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* ─── Empty State ───────────────────────── */
+        .empty-state {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* ─── Loading ───────────────────────────── */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #888;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* ─── Toast ─────────────────────────────── */
+        .toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 15px 40px rgba(31, 94, 67, .25);
+            z-index: 9999;
+            transform: translateX(120%);
+            transition: .4s cubic-bezier(.4, 0, .2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            background: #dc3545;
+        }
+
+        /* ─── Responsive ────────────────────────── */
+        @media(max-width:768px) {
+            .page-container {
+                padding: 30px 20px;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .modal-box {
+                padding: 28px 22px;
+            }
+            .modal-box .input-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .election-card {
+                flex-direction: column;
+                padding: 22px;
+            }
+            .election-actions {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── Navigation ─────────────────────────── -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="/images/logo.png" alt="SecureVote Logo" class="logo-image">
+            <h2>Secure<span>Vote</span> <span style="font-size:0.6rem; background:#c58b2a; color:white; padding:2px 10px; border-radius:20px; margin-left:8px;">ADMIN</span></h2>
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/admin/dashboard">Dashboard</a></li>
+                <li><a href="/admin/elections" class="active">Manage Elections</a></li>
+                <li><a href="#" id="resultsLink">Results</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-buttons">
+            <span id="userName" style="font-weight:600; color:var(--primary-color);"></span>
+            <a href="#" id="logoutBtn" class="register-btn" style="background:#dc3545;">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </header>
+
+    <!-- ─── Page Content ────────────────────────── -->
+    <div class="page-container">
+
+        <!-- Header -->
+        <div class="page-header">
+            <div>
+                <h1>🗳️ Manage Elections</h1>
+                <p>Create and manage elections for your constituency.</p>
+            </div>
+            <button class="btn-create" id="openCreateModal">
+                <i class="fa-solid fa-plus"></i> Create Election
+            </button>
+        </div>
+
+        <!-- Elections List -->
+        <div id="electionsContainer">
+            <div class="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Loading elections...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+    <!-- 📋 CREATE / EDIT MODAL                   -->
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+    <div class="modal-overlay" id="electionModal">
+        <div class="modal-box">
+            <h2 id="modalTitle">Create New Election</h2>
+            <p class="modal-subtitle" id="modalSubtitle">Fill in the details to create a new election.</p>
+
+            <form id="electionForm">
+                <div class="input-group">
+                    <label for="title">Election Title</label>
+                    <input id="title" type="text" placeholder="e.g. General Election 2024" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="description">Description <span style="color:#aaa;">(optional)</span></label>
+                    <textarea id="description" placeholder="Brief description of this election..."></textarea>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="startDate">Start Date & Time</label>
+                        <input id="startDate" type="datetime-local" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="endDate">End Date & Time</label>
+                        <input id="endDate" type="datetime-local" required>
+                    </div>
+                </div>
+
+                <div class="form-error" id="formError"></div>
+
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="btn-save" id="saveBtn">
+                        <i class="fa-solid fa-check"></i> Create Election
+                    </button>
+                </div>
+            </form>
+
+            <!-- Hidden: stores the election ID when editing -->
+            <input type="hidden" id="editElectionId" value="">
+        </div>
+    </div>
+
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+    <!-- 👥 CANDIDATE MANAGEMENT MODAL            -->
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+    <div class="modal-overlay" id="candidateModal">
+        <div class="modal-box" style="width:600px;">
+            <h2 id="candidateModalTitle">👥 Manage Candidates</h2>
+            <p class="modal-subtitle" id="candidateModalSubtitle">Add or remove candidates for this election.</p>
+
+            <!-- Candidate List -->
+            <div id="candidateList" class="candidate-list">
+                <div class="loading" style="padding:30px;">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <p>Loading candidates...</p>
+                </div>
+            </div>
+
+            <!-- Add Candidate Form -->
+            <div class="candidate-section-title"><i class="fa-solid fa-plus-circle"></i> Add Candidate</div>
+            <form id="candidateAddForm" class="candidate-add-form">
+                <div class="input-group full-width" style="margin:0;">
+                    <input id="candName" type="text" placeholder="Candidate name" required>
+                </div>
+                <div class="input-group" style="margin:0;">
+                    <input id="candParty" type="text" placeholder="Party (optional)">
+                </div>
+                <div class="input-group" style="margin:0;">
+                    <input id="candSymbol" type="text" placeholder="Symbol emoji e.g. 🌸" value="📋">
+                </div>
+                <div class="input-group full-width" style="margin:0;">
+                    <textarea id="candDesc" placeholder="Brief description / manifesto (optional)" style="min-height:50px;"></textarea>
+                </div>
+                <button type="submit"><i class="fa-solid fa-user-plus"></i> Add Candidate</button>
+            </form>
+
+            <div class="modal-buttons" style="margin-top:20px;">
+                <button type="button" class="btn-cancel" id="closeCandidatesBtn" style="flex:1;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ════════════════════════════════════════════
+        // 🔐 CHECK AUTH
+        // ════════════════════════════════════════════
+
+        const token = localStorage.getItem("token");
+        const user = JSON.parse(localStorage.getItem("user") || "null");
+
+        if (!token || !user) {
+            window.location.href = "/admin/login";
+        }
+
+        if (user.role !== "admin") {
+            window.location.href = "/citizen/dashboard";
+        }
+
+        document.getElementById("userName").textContent = `👋 ${user.name}`;
+
+        // Logout
+        document.getElementById("logoutBtn").addEventListener("click", function(e) {
+            e.preventDefault();
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            window.location.href = "/";
+        });
+
+        // ════════════════════════════════════════════
+        // 🌐 API HELPER
+        // ════════════════════════════════════════════
+
+        // This function adds the auth token to every request
+        async function apiCall(url, options = {}) {
+            const headers = {
+                "Content-Type": "application/json",
+                ...options.headers,
+                Authorization: `Bearer ${token}`,
+            };
+
+            const response = await fetch(url, { ...options, headers });
+
+            let data;
+            try {
+                data = await response.json();
+            } catch {
+                data = { message: "Unexpected server response" };
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || "Something went wrong");
+            }
+
+            return data;
+        }
+
+        // ════════════════════════════════════════════
+        // 🍞 TOAST NOTIFICATION
+        // ════════════════════════════════════════════
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "toast" + (isError ? " error" : "");
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3500);
+        }
+
+        // ════════════════════════════════════════════
+        // 📋 LOAD & DISPLAY ELECTIONS
+        // ════════════════════════════════════════════
+
+        async function loadElections() {
+            const container = document.getElementById("electionsContainer");
+
+            try {
+                const data = await apiCall("/api/elections");
+
+                if (data.count === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fa-solid fa-ballot"></i>
+                            <h3>No Elections Yet</h3>
+                            <p>Click the "Create Election" button to get started!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '<div class="elections-grid">';
+
+                data.elections.forEach((election) => {
+                    // Format dates nicely
+                    const startDate = new Date(election.startDate).toLocaleString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                    });
+                    const endDate = new Date(election.endDate).toLocaleString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                    });
+                    const createdDate = new Date(election.createdAt).toLocaleDateString("en-IN");
+
+                    const statusClass = election.status;
+                    const statusIcon = {
+                        active: "fa-solid fa-play",
+                        upcoming: "fa-solid fa-clock",
+                        completed: "fa-solid fa-check-double",
+                    } [election.status] || "fa-solid fa-circle";
+
+                    html += `
+                        <div class="election-card status-${statusClass}">
+                            <div class="election-info">
+                                <h3>${election.title}</h3>
+                                ${election.description ? `<p class="election-desc">${election.description}</p>` : ""}
+                                <div class="election-meta">
+                                    <span><i class="fa-regular fa-calendar"></i> ${startDate} — ${endDate}</span>
+                                    <span><i class="fa-regular fa-clock"></i> Created ${createdDate}</span>
+                                    <span>
+                                        <span class="status-badge ${statusClass}">
+                                            <i class="${statusIcon}"></i> ${election.status}
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="election-actions">
+                                <button class="btn-edit" onclick="editElection('${election._id}')" title="Edit">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button class="btn-delete" onclick="deleteElection('${election._id}', '${election.title.replace(/'/g, "\\'")}')" title="Delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                                <button class="btn-candidates" onclick="openCandidatesModal('${election._id}', '${election.title.replace(/'/g, "\\'")}')" title="Manage Candidates">
+                                    <i class="fa-solid fa-users"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += "</div>";
+                container.innerHTML = html;
+
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-triangle-exclamation" style="color:#dc3545;"></i>
+                        <h3>Failed to load elections</h3>
+                        <p>${error.message}</p>
+                        <button onclick="loadElections()" style="margin-top:15px; padding:10px 24px; border:2px solid var(--primary-color); border-radius:12px; background:white; color:var(--primary-color); font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif;">
+                            <i class="fa-solid fa-rotate"></i> Try Again
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // ════════════════════════════════════════════
+        // ➕ CREATE ELECTION
+        // ════════════════════════════════════════════
+
+        document.getElementById("electionForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const title = document.getElementById("title").value.trim();
+            const description = document.getElementById("description").value.trim();
+            const startDate = document.getElementById("startDate").value;
+            const endDate = document.getElementById("endDate").value;
+            const editId = document.getElementById("editElectionId").value;
+            const errorEl = document.getElementById("formError");
+            const saveBtn = document.getElementById("saveBtn");
+
+            // Validation
+            if (!title || !startDate || !endDate) {
+                errorEl.textContent = "Please fill in all required fields";
+                errorEl.classList.add("show");
+                return;
+            }
+
+            if (new Date(endDate) <= new Date(startDate)) {
+                errorEl.textContent = "End date must be after start date";
+                errorEl.classList.add("show");
+                return;
+            }
+
+            errorEl.classList.remove("show");
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+
+            try {
+                if (editId) {
+                    // ✏️ Updating an existing election
+                    await apiCall(`/api/elections/${editId}`, {
+                        method: "PUT",
+                        body: JSON.stringify({ title, description, startDate, endDate }),
+                    });
+                    showToast("✅ Election updated successfully!");
+                } else {
+                    // ➕ Creating a new election
+                    await apiCall("/api/elections", {
+                        method: "POST",
+                        body: JSON.stringify({ title, description, startDate, endDate }),
+                    });
+                    showToast("✅ Election created successfully!");
+                }
+
+                closeModal();
+                loadElections();
+
+            } catch (error) {
+                showToast("❌ " + error.message, true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = editId ?
+                    `<i class="fa-solid fa-check"></i> Update Election` :
+                    `<i class="fa-solid fa-check"></i> Create Election`;
+            }
+        });
+
+        // ════════════════════════════════════════════
+        // ✏️ EDIT ELECTION
+        // ════════════════════════════════════════════
+
+        async function editElection(id) {
+            try {
+                const data = await apiCall(`/api/elections/${id}`);
+                const election = data.election;
+
+                // Fill the form with existing data
+                document.getElementById("modalTitle").textContent = "✏️ Edit Election";
+                document.getElementById("modalSubtitle").textContent = "Update the election details.";
+                document.getElementById("title").value = election.title;
+                document.getElementById("description").value = election.description || "";
+                document.getElementById("editElectionId").value = election._id;
+
+                // Format dates for datetime-local input
+                const startDate = new Date(election.startDate);
+                const endDate = new Date(election.endDate);
+                document.getElementById("startDate").value = startDate.toISOString().slice(0, 16);
+                document.getElementById("endDate").value = endDate.toISOString().slice(0, 16);
+
+                document.getElementById("saveBtn").innerHTML = `<i class="fa-solid fa-check"></i> Update Election`;
+
+                // Open modal
+                document.getElementById("electionModal").classList.add("active");
+
+            } catch (error) {
+                showToast("❌ Failed to load election details", true);
+            }
+        }
+
+        // ════════════════════════════════════════════
+        // 🗑️ DELETE ELECTION
+        // ════════════════════════════════════════════
+
+        async function deleteElection(id, title) {
+            if (!confirm(`Are you sure you want to delete "${title}"? This action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                await apiCall(`/api/elections/${id}`, { method: "DELETE" });
+                showToast(`🗑️ "${title}" deleted successfully`);
+                loadElections();
+            } catch (error) {
+                showToast("❌ " + error.message, true);
+            }
+        }
+
+        // ════════════════════════════════════════════
+        // 🔘 MODAL CONTROLS
+        // ════════════════════════════════════════════
+
+        function openCreateModal() {
+            document.getElementById("modalTitle").textContent = "Create New Election";
+            document.getElementById("modalSubtitle").textContent = "Fill in the details to create a new election.";
+            document.getElementById("electionForm").reset();
+            document.getElementById("editElectionId").value = "";
+            document.getElementById("formError").classList.remove("show");
+            document.getElementById("saveBtn").innerHTML = `<i class="fa-solid fa-check"></i> Create Election`;
+            document.getElementById("electionModal").classList.add("active");
+        }
+
+        function closeModal() {
+            document.getElementById("electionModal").classList.remove("active");
+            document.getElementById("formError").classList.remove("show");
+        }
+
+        document.getElementById("openCreateModal").addEventListener("click", openCreateModal);
+        document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+
+        // Close modal when clicking outside
+        document.getElementById("electionModal").addEventListener("click", function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Close modal with Escape key
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") { closeModal(); closeCandidatesModal(); }
+        });
+
+        // ════════════════════════════════════════════
+        // 👥 CANDIDATE MANAGEMENT
+        // ════════════════════════════════════════════
+
+        let currentElectionId = null;
+        let currentElectionTitle = "";
+
+        function openCandidatesModal(electionId, electionTitle) {
+            currentElectionId = electionId;
+            currentElectionTitle = electionTitle;
+            document.getElementById("candidateModalTitle").textContent = `👥 Candidates: ${electionTitle}`;
+            document.getElementById("candidateModalSubtitle").textContent = "Add or remove candidates for this election.";
+            document.getElementById("candidateModal").classList.add("active");
+            document.getElementById("candidateAddForm").reset();
+            document.getElementById("candSymbol").value = "📋";
+            loadCandidates();
+        }
+
+        function closeCandidatesModal() {
+            document.getElementById("candidateModal").classList.remove("active");
+            currentElectionId = null;
+        }
+
+        async function loadCandidates() {
+            if (!currentElectionId) return;
+            const list = document.getElementById("candidateList");
+
+            try {
+                const data = await apiCall(`/api/elections/${currentElectionId}/candidates`);
+
+                if (data.count === 0) {
+                    list.innerHTML = `
+                        <div class="candidate-empty">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <p>No candidates yet. Add one below!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '<div class="candidate-section-title"><i class="fa-solid fa-users"></i> ' + data.count + ' Candidate(s)</div>';
+
+                data.candidates.forEach((c) => {
+                    html += `
+                        <div class="candidate-item">
+                            <div class="candidate-symbol">${c.symbol || "📋"}</div>
+                            <div class="candidate-info">
+                                <h4>${c.name}</h4>
+                                <p>${c.party || "Independent"}${c.description ? ` — ${c.description}` : ""}</p>
+                            </div>
+                            <button class="candidate-remove" onclick="removeCandidate('${c._id}', '${c.name.replace(/'/g, "\\'")}')" title="Remove candidate">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+
+                list.innerHTML = html;
+
+            } catch (error) {
+                list.innerHTML = `<div class="candidate-empty"><i class="fa-solid fa-triangle-exclamation" style="color:#dc3545;"></i><p>Failed to load: ${error.message}</p></div>`;
+            }
+        }
+
+        async function removeCandidate(candidateId, name) {
+            if (!confirm(`Remove "${name}" from this election? This will also delete all votes cast for them.`)) {
+                return;
+            }
+
+            try {
+                await apiCall(`/api/candidates/${candidateId}`, { method: "DELETE" });
+                showToast(`🗑️ "${name}" removed`);
+                loadCandidates();
+            } catch (error) {
+                showToast("❌ " + error.message, true);
+            }
+        }
+
+        document.getElementById("candidateAddForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("candName").value.trim();
+            const party = document.getElementById("candParty").value.trim();
+            const symbol = document.getElementById("candSymbol").value.trim() || "📋";
+            const description = document.getElementById("candDesc").value.trim();
+            const btn = this.querySelector("button[type=submit]");
+
+            if (!name) {
+                showToast("❌ Please enter a candidate name", true);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Adding...`;
+
+            try {
+                await apiCall("/api/candidates", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        election: currentElectionId,
+                        name,
+                        party: party || undefined,
+                        symbol,
+                        description: description || undefined,
+                    }),
+                });
+
+                showToast(`✅ "${name}" added as candidate!`);
+                this.reset();
+                document.getElementById("candSymbol").value = "📋";
+                loadCandidates();
+            } catch (error) {
+                showToast("❌ " + error.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-user-plus"></i> Add Candidate`;
+            }
+        });
+
+        document.getElementById("closeCandidatesBtn").addEventListener("click", closeCandidatesModal);
+        document.getElementById("candidateModal").addEventListener("click", function(e) {
+            if (e.target === this) closeCandidatesModal();
+        });
+
+        // ════════════════════════════════════════════
+        // 🚀 INIT
+        // ════════════════════════════════════════════
+
+        loadElections();
+    </script>
+
+</body>
+
+</html>

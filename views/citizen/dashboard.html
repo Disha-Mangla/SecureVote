@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | SecureVote</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="icon" href="/images/logo.png">
+</head>
+
+<body>
+
+  <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+       📐 APP LAYOUT
+       ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+  <div class="app-layout">
+
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+         🏠 SIDEBAR
+         ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+
+      <!-- Logo Section -->
+      <div class="sidebar-logo-wrap">
+        <div class="sidebar-logo-img">
+          <img src="/images/logo.png" alt="SecureVote Logo">
+        </div>
+        <div class="sidebar-brand">
+          <span class="brand-secure">Secure</span><span class="brand-vote">Vote</span>
+        </div>
+        <div class="sidebar-tagline">Secure · Transparent · Accessible</div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav" id="sidebarNav">
+        <a href="/citizen/dashboard" class="sidebar-nav-item active">
+          <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+        <a href="/citizen/profile" class="sidebar-nav-item">
+          <i class="fa-solid fa-user"></i> My Profile
+        </a>
+        <a href="/citizen/digital-id" class="sidebar-nav-item">
+          <i class="fa-solid fa-id-card"></i> Digital Identity
+        </a>
+        <a href="/citizen/elections" class="sidebar-nav-item">
+          <i class="fa-solid fa-check-to-slot"></i> Elections
+        </a>
+        <a href="/citizen/my-votes" class="sidebar-nav-item">
+          <i class="fa-solid fa-square-check"></i> My Votes
+        </a>
+        <a href="/citizen/announcements" class="sidebar-nav-item">
+          <i class="fa-solid fa-chart-bar"></i> Announcements
+        </a>
+
+        <div class="sidebar-nav-divider"></div>
+
+        <a href="#" class="sidebar-nav-item" onclick="document.getElementById('notifBtn')?.click(); return false;">
+          <i class="fa-solid fa-bell"></i> Notifications
+          <span class="nav-badge">3</span>
+        </a>
+        <a href="/citizen/profile#security" class="sidebar-nav-item">
+          <i class="fa-solid fa-shield"></i> Security
+        </a>
+        <a href="#" class="sidebar-nav-item" onclick="showToast('📬 Help center coming soon', 'info'); return false;">
+          <i class="fa-solid fa-circle-question"></i> Help Center
+        </a>
+
+        <div class="sidebar-nav-divider"></div>
+
+        <a href="#" class="sidebar-nav-item logout-item" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+      </nav>
+
+      <!-- Sidebar Promo Card (Glass Effect) -->
+      <div class="sidebar-promo">
+        <div class="sidebar-promo-illustration" aria-hidden="true">
+          <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="28" width="100" height="48" rx="3" fill="rgba(255,255,255,.1)" />
+            <rect x="24" y="18" width="72" height="10" rx="2" fill="rgba(255,255,255,.06)" />
+            <circle cx="60" cy="10" r="7" fill="rgba(255,255,255,.12)" />
+            <rect x="34" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <rect x="52" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <rect x="70" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <rect x="16" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <rect x="88" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <circle cx="60" cy="55" r="4" fill="rgba(255,255,255,.06)" />
+          </svg>
+        </div>
+        <div class="sidebar-promo-text">
+          <h4>Your Vote.<br>Your Voice.<br>Your Future.</h4>
+          <p>Democracy</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+         📄 MAIN CONTENT
+         ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+    <main class="main-content">
+
+      <!-- ── Top Header ─────────────────────── -->
+      <header class="top-header">
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Search -->
+        <div class="search-bar">
+          <i class="fa-solid fa-search"></i>
+          <input type="search" id="searchInput" placeholder="Search elections, candidates, announcements..."
+            aria-label="Search elections, candidates, announcements">
+        </div>
+
+        <!-- Header Right -->
+        <div class="header-right">
+          <!-- Language Selector -->
+          <div class="lang-selector-wrap">
+            <button class="lang-selector" id="langSelectorBtn" aria-label="Select language">
+              <i class="fa-solid fa-globe"></i>
+              <span id="currentLang">English</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="lang-dropdown" id="langDropdown">
+              <button class="lang-option active" data-lang="en">🇬🇧 English</button>
+              <button class="lang-option" data-lang="hi">🇮🇳 हिन्दी (Hindi)</button>
+              <button class="lang-option" data-lang="bn">🇮🇳 বাংলা (Bengali)</button>
+              <button class="lang-option" data-lang="te">🇮🇳 తెలుగు (Telugu)</button>
+              <button class="lang-option" data-lang="mr">🇮🇳 मराठी (Marathi)</button>
+              <button class="lang-option" data-lang="ta">🇮🇳 தமிழ் (Tamil)</button>
+              <button class="lang-option" data-lang="gu">🇮🇳 ગુજરાતી (Gujarati)</button>
+              <button class="lang-option" data-lang="kn">🇮🇳 ಕನ್ನಡ (Kannada)</button>
+              <button class="lang-option" data-lang="ml">🇮🇳 മലയാളം (Malayalam)</button>
+              <button class="lang-option" data-lang="pa">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</button>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="notif-wrap">
+            <button class="notif-btn" id="notifBtn" aria-label="Notifications">
+              <i class="fa-regular fa-bell"></i>
+              <span class="notif-badge" id="notifBadge">3</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-dropdown-header">
+                <span>Notifications</span>
+                <button class="notif-mark-read" onclick="markNotifsRead()">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <div class="notif-item unread">
+                  <div class="notif-dot"></div>
+                  <div class="notif-content">
+                    <p class="notif-title">🗳️ New Election Live</p>
+                    <p class="notif-desc">General Election 2024 is now open for voting.</p>
+                    <span class="notif-time">2 hours ago</span>
+                  </div>
+                </div>
+                <div class="notif-item unread">
+                  <div class="notif-dot"></div>
+                  <div class="notif-content">
+                    <p class="notif-title">✅ Vote Confirmed</p>
+                    <p class="notif-desc">Your vote has been recorded successfully.</p>
+                    <span class="notif-time">1 day ago</span>
+                  </div>
+                </div>
+                <div class="notif-item">
+                  <div class="notif-dot" style="visibility:hidden;"></div>
+                  <div class="notif-content">
+                    <p class="notif-title">📢 Results Published</p>
+                    <p class="notif-desc">Municipal Election results are now available.</p>
+                    <span class="notif-time">3 days ago</span>
+                  </div>
+                </div>
+                <div class="notif-item">
+                  <div class="notif-dot" style="visibility:hidden;"></div>
+                  <div class="notif-content">
+                    <p class="notif-title">🔐 Security Update</p>
+                    <p class="notif-desc">Your account security has been enhanced.</p>
+                    <span class="notif-time">1 week ago</span>
+                  </div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="/citizen/profile">View All Notifications</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Dropdown -->
+          <div class="profile-dropdown">
+            <button class="profile-trigger" id="profileTrigger" aria-label="User menu" aria-haspopup="true">
+              <div class="profile-avatar" id="userAvatar">A</div>
+              <div class="profile-info">
+                <div class="profile-name" id="userNameDisplay">Citizen</div>
+                <div class="profile-id" id="userIdDisplay">ID: SEC-000000</div>
+              </div>
+              <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div class="dropdown-menu" id="profileDropdown" role="menu">
+              <button class="dropdown-menu-item" role="menuitem" onclick="window.location.href='/citizen/profile'">
+                <i class="fa-solid fa-user"></i> My Profile
+              </button>
+              <button class="dropdown-menu-item" role="menuitem" onclick="window.location.href='/citizen/digital-id'">
+                <i class="fa-solid fa-id-card"></i> Digital ID
+              </button>
+              <button class="dropdown-menu-item" role="menuitem" onclick="window.location.href='/citizen/profile#security'">
+                <i class="fa-solid fa-gear"></i> Settings
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-menu-item logout-item" id="logoutBtnDropdown" role="menuitem">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ── Page Content ───────────────────── -->
+      <div class="page-content">
+
+        <!-- ═══ Hero Banner ═══════════════════ -->
+        <section class="hero-banner" aria-label="Welcome banner">
+          <div class="hero-text">
+            <div class="hero-greeting">Welcome back,</div>
+            <h2 class="hero-name" id="heroName">
+              <span id="heroNameText">Citizen</span>
+              <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>
+            </h2>
+            <p class="hero-subtitle">Your voice shapes a stronger democracy.</p>
+            <a href="/citizen/digital-id" class="hero-btn">
+              <i class="fa-solid fa-id-card"></i> View Digital ID
+            </a>
+          </div>
+          <div class="hero-illustration" aria-hidden="true">
+            <img src="/images/p_img3.png" alt="Parliament illustration">
+          </div>
+        </section>
+
+        <!-- ═══ Statistics Cards ═══════════════ -->
+        <section class="stats-grid" aria-label="Statistics">
+          <div class="stat-card">
+            <div class="stat-card-icon"><i class="fa-solid fa-check-to-slot"></i></div>
+            <div class="stat-card-body">
+              <div class="stat-card-label">Elections Available</div>
+              <div class="stat-card-value" id="statElections">0</div>
+              <div class="stat-card-desc">Active elections</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+            <div class="stat-card-body">
+              <div class="stat-card-label">Votes Cast</div>
+              <div class="stat-card-value" id="statVotes">0</div>
+              <div class="stat-card-desc">Total votes cast</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon"><i class="fa-solid fa-shield"></i></div>
+            <div class="stat-card-body">
+              <div class="stat-card-label">Verification Status</div>
+              <div class="stat-card-value" id="statVerified">—</div>
+              <div class="stat-card-desc">Your identity is verified</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon"><i class="fa-solid fa-calendar"></i></div>
+            <div class="stat-card-body">
+              <div class="stat-card-label">Member Since</div>
+              <div class="stat-card-value" id="statMemberSince">—</div>
+              <div class="stat-card-desc">SecureVote Citizen</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Main Content Grid ══════════════ -->
+        <div class="main-grid">
+
+          <!-- ── LEFT COLUMN ─────────────────── -->
+          <div>
+
+            <!-- Current Elections -->
+            <div class="elections-card">
+              <div class="elections-card-header">
+                <h3>🗳️ Current Elections</h3>
+                <div class="elections-header-right">
+                  <div class="elections-filter" role="tablist" aria-label="Filter elections">
+                    <button class="elections-filter-btn active" data-filter="active" role="tab" aria-selected="true">
+                      Active <span class="filter-count" id="filterActiveCount">0</span>
+                    </button>
+                    <button class="elections-filter-btn" data-filter="upcoming" role="tab" aria-selected="false">
+                      Upcoming <span class="filter-count" id="filterUpcomingCount">0</span>
+                    </button>
+                    <button class="elections-filter-btn" data-filter="completed" role="tab" aria-selected="false">
+                      Completed <span class="filter-count" id="filterCompletedCount">0</span>
+                    </button>
+                  </div>
+                  <a href="/citizen/elections" class="view-all">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+              <div id="electionsContainer">
+                <div class="loading-state">
+                  <i class="fa-solid fa-spinner fa-pulse"></i>
+                  <p>Loading elections...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Digital Identity Card -->
+            <div class="digital-id-card">
+              <div class="digital-id-body">
+                <!-- Digital Identity Illustration -->
+                <div class="diff-preview">
+                  <svg viewBox="0 0 140 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="140" height="94" rx="10" fill="rgba(255,255,255,.08)"/>
+                    <rect x="0" y="0" width="140" height="6" rx="3" fill="rgba(197,139,42,.5)"/>
+                    <circle cx="18" cy="22" r="8" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.2)" stroke-width=".5"/>
+                    <circle cx="18" cy="22" r="3" fill="rgba(197,139,42,.3)"/>
+                    <rect x="32" y="16" width="50" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
+                    <rect x="32" y="22" width="35" height="2" rx="1" fill="rgba(255,255,255,.15)"/>
+                    <rect x="10" y="38" width="28" height="34" rx="4" fill="rgba(255,255,255,.1)"/>
+                    <circle cx="24" cy="46" r="6" fill="rgba(255,255,255,.08)"/>
+                    <rect x="16" y="56" width="16" height="10" rx="4" fill="rgba(255,255,255,.06)"/>
+                    <rect x="44" y="42" width="55" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
+                    <rect x="44" y="48" width="40" height="2" rx="1" fill="rgba(255,255,255,.15)"/>
+                    <rect x="44" y="55" width="50" height="2" rx="1" fill="rgba(255,255,255,.1)"/>
+                    <rect x="44" y="60" width="30" height="2" rx="1" fill="rgba(255,255,255,.08)"/>
+                    <rect x="104" y="54" width="26" height="26" rx="3" fill="rgba(255,255,255,.12)"/>
+                    <rect x="107" y="57" width="5" height="5" rx=".8" fill="rgba(255,255,255,.2)"/>
+                    <rect x="115" y="57" width="5" height="5" rx=".8" fill="rgba(255,255,255,.2)"/>
+                    <rect x="123" y="57" width="5" height="5" rx=".8" fill="rgba(255,255,255,.2)"/>
+                    <rect x="107" y="65" width="5" height="5" rx=".8" fill="rgba(255,255,255,.2)"/>
+                    <rect x="115" y="65" width="5" height="5" rx=".8" fill="rgba(255,255,255,.2)"/>
+                    <rect x="107" y="73" width="5" height="5" rx=".8" fill="rgba(255,255,255,.2)"/>
+                    <rect x="115" y="73" width="5" height="5" rx=".8" fill="rgba(255,255,255,.2)"/>
+                    <rect x="123" y="73" width="5" height="5" rx=".8" fill="rgba(255,255,255,.2)"/>
+                    <rect x="14" y="80" width="60" height="2" rx="1" fill="rgba(255,255,255,.08)"/>
+                    <rect x="14" y="85" width="40" height="1.5" rx=".75" fill="rgba(255,255,255,.06)"/>
+                  </svg>
+                </div>
+
+                <!-- Title + Description -->
+                <div class="diff-info">
+                  <h3 class="diff-title">Digital Identity</h3>
+                  <p class="diff-desc">Your verified digital identity for secure and transparent voting on the SecureVote platform.</p>
+                </div>
+
+                <!-- View Digital ID Button -->
+                <a href="/citizen/digital-id" class="diff-btn">
+                  <i class="fa-solid fa-eye"></i> View Digital ID
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── RIGHT COLUMN ────────────────── -->
+          <div>
+
+            <!-- Recent Announcements -->
+            <div class="announcements-card">
+              <div class="announcements-card-header">
+                <h3>📢 Recent Announcements</h3>
+                <div class="announcements-header-right">
+                  <a href="/citizen/announcements" class="view-all">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+              <div id="announcementsContainer">
+                <div class="loading-state">
+                  <i class="fa-solid fa-spinner fa-pulse"></i>
+                  <p>Loading announcements...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-card">
+              <h3>⚡ Quick Actions</h3>
+              <div class="quick-actions-grid">
+                <button class="quick-action-btn" onclick="window.location.href='/citizen/profile'" aria-label="Update profile">
+                  <i class="fa-solid fa-user-pen"></i>
+                  <span>Update Profile</span>
+                </button>
+                <button class="quick-action-btn" onclick="window.location.href='/citizen/profile#security'" aria-label="Change password">
+                  <i class="fa-solid fa-key"></i>
+                  <span>Change Password</span>
+                </button>
+                <button class="quick-action-btn" onclick="showToast('📄 Download feature coming soon', 'info')" aria-label="Download voter card">
+                  <i class="fa-solid fa-download"></i>
+                  <span>Download Voter Card</span>
+                </button>
+                <button class="quick-action-btn" onclick="showToast('📬 Help center coming soon', 'info')" aria-label="Help center">
+                  <i class="fa-solid fa-headset"></i>
+                  <span>Help Center</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Footer ─────────────────────────── -->
+      <footer class="dashboard-footer" aria-label="Site footer">
+        <span class="footer-copy">SecureVote &copy; 2026</span>
+        <div class="footer-links">
+          <a href="#" onclick="event.preventDefault(); showToast('📜 Privacy policy coming soon', 'info')">Privacy Policy</a>
+          <span class="footer-divider" aria-hidden="true"></span>
+          <a href="#" onclick="event.preventDefault(); showToast('📋 Terms coming soon', 'info')">Terms</a>
+          <span class="footer-divider" aria-hidden="true"></span>
+          <a href="#" onclick="event.preventDefault(); showToast('🆘 Support coming soon', 'info')">Support</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+       🗳️ VOTING MODAL (3-STEP FLOW)
+       ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+  <div class="modal-overlay" id="voteModal" role="dialog" aria-modal="true" aria-labelledby="voteModalTitle">
+    <div class="modal-box">
+
+      <!-- Step 1: Select Candidate -->
+      <div id="voteStep1">
+        <h2 id="voteModalTitle">Election Title</h2>
+        <p class="modal-sub" id="voteModalSub">Select your candidate and cast your vote securely.</p>
+
+        <div id="candidatesContainer" class="candidates-grid">
+          <div class="loading-state">
+            <i class="fa-solid fa-spinner fa-pulse"></i>
+            <p>Loading candidates...</p>
+          </div>
+        </div>
+
+        <div class="confirm-actions" style="margin-top:18px;">
+          <button class="btn-ghost" onclick="closeVoteModal()">Cancel</button>
+          <button class="btn-confirm" id="continueToConfirmBtn" disabled onclick="showConfirmStep()">
+            Continue <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Confirm -->
+      <div id="voteStep2" style="display:none;">
+        <div class="confirmation-box">
+          <div class="confirm-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Confirm Your Vote</h3>
+          <p>Your vote is secret and secure. Please confirm your selection.</p>
+          <div class="confirm-candidate-display">
+            <div class="cc-symbol" id="confirmSymbol">📋</div>
+            <div class="cc-info">
+              <h4 id="confirmName">Candidate Name</h4>
+              <p id="confirmParty">Party</p>
+            </div>
+          </div>
+          <div class="confirm-actions">
+            <button class="btn-ghost" onclick="showSelectStep()">
+              <i class="fa-solid fa-arrow-left"></i> Change
+            </button>
+            <button class="btn-confirm" id="confirmVoteBtn" onclick="castVote()">
+              <i class="fa-solid fa-check"></i> Confirm Vote
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Success -->
+      <div id="voteStep3" style="display:none;">
+        <div class="success-box">
+          <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <h3>🎉 Vote Cast Successfully!</h3>
+          <p>Your vote has been recorded securely.</p>
+          <p style="font-size:12px; color:var(--text-lighter); margin-top:4px;">Thank you for participating in
+            democracy! 🇮🇳</p>
+          <button class="btn-done" onclick="closeVoteModal()">Done</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+       📊 RESULTS MODAL
+       ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+  <div class="modal-overlay" id="resultsModal" role="dialog" aria-modal="true" aria-labelledby="resultsModalTitle">
+    <div class="modal-box">
+      <h2 id="resultsModalTitle">📊 Election Results</h2>
+      <p class="modal-sub" id="resultsModalSub">Live results for this election.</p>
+
+      <div id="resultsContainer">
+        <div class="loading-state">
+          <i class="fa-solid fa-spinner fa-pulse"></i>
+          <p>Loading results...</p>
+        </div>
+      </div>
+
+      <div class="confirm-actions" style="margin-top:18px; gap:12px;">
+        <a href="#" id="citizenExportResultsBtn" class="btn-ghost" style="flex:0.5; display:none; align-items:center; justify-content:center; gap:8px; text-decoration:none;" target="_blank">
+          <i class="fa-solid fa-download"></i> CSV
+        </a>
+        <button class="btn-ghost" onclick="closeResultsModal()" style="flex:1;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+       🍞 TOAST NOTIFICATION
+       ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+  <div class="toast-container">
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+       📜 DASHBOARD JAVASCRIPT
+       ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+  <script src="/js/dashboard.js"></script>
+
+</body>
+
+</html>

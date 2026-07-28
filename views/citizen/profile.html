@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | SecureVote</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="icon" href="/images/logo.png">
+
+  <style>
+    /* ════════════════════════════════════════ */
+    /* 👤 PROFILE PAGE STYLES                   */
+    /* ════════════════════════════════════════ */
+
+    .profile-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .profile-header {
+      margin-bottom: 32px;
+    }
+
+    .profile-header h1 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .profile-header p {
+      color: var(--text-lighter);
+      font-size: 14px;
+    }
+
+    /* ── Tab Navigation ──────────────────── */
+    .profile-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 28px;
+    }
+
+    .profile-tab {
+      flex: 1;
+      padding: 12px 18px;
+      border: none;
+      background: none;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-lighter);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all .3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .profile-tab:hover {
+      color: var(--text);
+      background: rgba(255,255,255,.5);
+    }
+
+    .profile-tab.active {
+      background: var(--white);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+
+    /* ── Tab Content ─────────────────────── */
+    .tab-content {
+      display: none;
+      animation: tabFade .35s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Profile Card ────────────────────── */
+    .profile-card {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.03);
+      padding: 32px;
+    }
+
+    .profile-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .profile-card .card-sub {
+      font-size: 13px;
+      color: var(--text-lighter);
+      margin-bottom: 24px;
+    }
+
+    /* ── Avatar Section ──────────────────── */
+    .avatar-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #F0F0F0;
+    }
+
+    .avatar-large {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .avatar-info h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .avatar-info p {
+      font-size: 13px;
+      color: var(--text-lighter);
+    }
+
+    .avatar-info .verified-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 3px 10px;
+      background: #DCFCE7;
+      color: #166534;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* ── Form Grid ───────────────────────── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+
+    .form-grid .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      outline: none;
+      transition: .3s;
+      background: var(--white);
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(31,94,67,.1);
+    }
+
+    .form-group input:disabled {
+      background: #f9f9f9;
+      color: var(--text-lighter);
+      cursor: not-allowed;
+    }
+
+    /* ── Action Buttons ──────────────────── */
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #F0F0F0;
+    }
+
+    .btn-save {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: all .25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-save:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(31,94,67,.2);
+    }
+
+    .btn-save:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-cancel {
+      padding: 12px 24px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 500;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: all .25s ease;
+    }
+
+    .btn-cancel:hover {
+      background: var(--bg);
+    }
+
+    /* ── Password Section ────────────────── */
+    .password-group {
+      max-width: 420px;
+    }
+
+    .password-input-wrap {
+      position: relative;
+    }
+
+    .password-input-wrap input {
+      width: 100%;
+      padding-right: 44px;
+    }
+
+    .password-input-wrap i {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-lighter);
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .password-input-wrap i:hover {
+      color: var(--primary);
+    }
+
+    .password-hint {
+      font-size: 11px;
+      color: var(--text-lighter);
+      margin-top: 4px;
+    }
+
+    .password-strength {
+      height: 4px;
+      background: var(--border);
+      border-radius: 4px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .password-strength .strength-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width .3s, background .3s;
+      width: 0;
+    }
+
+    /* ── Success message ─────────────────── */
+    .form-success {
+      display: none;
+      padding: 12px 16px;
+      background: #DCFCE7;
+      color: #166534;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-success.show { display: flex; }
+
+    .form-error {
+      display: none;
+      padding: 12px 16px;
+      background: #FEE2E2;
+      color: #DC2626;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-error.show { display: flex; }
+
+    /* ── Digital ID Card ─────────────────── */
+    .digital-id-full {
+      background: linear-gradient(135deg, rgba(31,94,67,.94) 0%, rgba(15,56,40,.97) 100%);
+      border-radius: 24px;
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .digital-id-full::before {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .digital-id-full::after {
+      content: '';
+      position: absolute;
+      left: -40px;
+      bottom: -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(197,139,42,.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .did-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .did-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: var(--white);
+    }
+
+    .did-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      background: rgba(255,255,255,.12);
+      border-radius: 20px;
+      color: rgba(255,255,255,.85);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    .did-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .did-field {
+      padding: 12px 16px;
+      background: rgba(255,255,255,.08);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .did-field .did-label {
+      font-size: 10px;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 4px;
+    }
+
+    .did-field .did-value {
+      font-size: 15px;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .did-full-width {
+      grid-column: 1 / -1;
+    }
+
+    .did-footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .did-footer span {
+      color: rgba(255,255,255,.4);
+      font-size: 11px;
+    }
+
+    .did-qr-placeholder {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* ── Responsive ──────────────────────── */
+    @media(max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .did-body { grid-template-columns: 1fr; }
+      .profile-container { padding: 24px 16px; }
+      .profile-card { padding: 24px 18px; }
+      .profile-tab { font-size: 12px; padding: 10px 8px; }
+      .form-actions { flex-direction: column; }
+      .btn-save, .btn-cancel { width: 100%; justify-content: center; }
+      .avatar-section { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+    <!-- 🏠 SIDEBAR (same as dashboard)        -->
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+    <aside class="sidebar" id="sidebar" role="navigation">
+      <div class="sidebar-logo-wrap">
+        <div class="sidebar-logo-img">
+          <img src="/images/logo.png" alt="SecureVote Logo">
+        </div>
+        <div class="sidebar-brand">
+          <span class="brand-secure">Secure</span><span class="brand-vote">Vote</span>
+        </div>
+        <div class="sidebar-tagline">Secure · Transparent · Accessible</div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <a href="/citizen/dashboard" class="sidebar-nav-item">
+          <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+        <a href="/citizen/profile" class="sidebar-nav-item active">
+          <i class="fa-solid fa-user"></i> My Profile
+        </a>
+        <a href="#tab-digital-id" class="sidebar-nav-item" id="sidebarDigitalId">
+          <i class="fa-solid fa-id-card"></i> Digital Identity
+        </a>
+        <a href="/citizen/dashboard" class="sidebar-nav-item">
+          <i class="fa-solid fa-check-to-slot"></i> Elections
+        </a>
+        <a href="/citizen/dashboard" class="sidebar-nav-item">
+          <i class="fa-solid fa-square-check"></i> My Votes
+        </a>
+        <a href="/citizen/dashboard" class="sidebar-nav-item">
+          <i class="fa-solid fa-chart-bar"></i> Results
+        </a>
+
+        <div class="sidebar-nav-divider"></div>
+
+        <a href="#" class="sidebar-nav-item" onclick="showToast('📬 No new notifications', 'info'); return false;">
+          <i class="fa-solid fa-bell"></i> Notifications
+          <span class="nav-badge">3</span>
+        </a>
+        <a href="#tab-security" class="sidebar-nav-item" id="sidebarSecurity">
+          <i class="fa-solid fa-shield"></i> Security
+        </a>
+        <a href="#" class="sidebar-nav-item" onclick="showToast('🆘 Help center coming soon', 'info'); return false;">
+          <i class="fa-solid fa-circle-question"></i> Help Center
+        </a>
+
+        <div class="sidebar-nav-divider"></div>
+
+        <a href="#" class="sidebar-nav-item logout-item" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+      </nav>
+
+      <div class="sidebar-promo">
+        <div class="sidebar-promo-illustration" aria-hidden="true">
+          <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="28" width="100" height="48" rx="3" fill="rgba(255,255,255,.1)" />
+            <rect x="24" y="18" width="72" height="10" rx="2" fill="rgba(255,255,255,.06)" />
+            <circle cx="60" cy="10" r="7" fill="rgba(255,255,255,.12)" />
+            <rect x="34" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <rect x="52" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <rect x="70" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <rect x="16" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <rect x="88" y="48" width="8" height="24" rx="1.5" fill="rgba(255,255,255,.08)" />
+            <circle cx="60" cy="55" r="4" fill="rgba(255,255,255,.06)" />
+          </svg>
+        </div>
+        <div class="sidebar-promo-text">
+          <h4>Your Vote.<br>Your Voice.<br>Your Future.</h4>
+          <p>Democracy</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+    <!-- 📄 MAIN CONTENT                       -->
+    <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+    <main class="main-content">
+
+      <!-- ── Top Header ─────────────────────── -->
+      <header class="top-header">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="search-bar" style="opacity:0.4; pointer-events:none;">
+          <i class="fa-solid fa-search"></i>
+          <input type="search" placeholder="Search..." aria-label="Search" disabled>
+        </div>
+
+        <div class="header-right">
+          <button class="lang-selector" aria-label="Select language">
+            <i class="fa-solid fa-globe"></i>
+            <span>English</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <button class="notif-btn" id="notifBtn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge">3</span>
+          </button>
+
+          <div class="profile-dropdown">
+            <button class="profile-trigger" id="profileTrigger" aria-label="User menu">
+              <div class="profile-avatar" id="userAvatar">A</div>
+              <div class="profile-info">
+                <div class="profile-name" id="userNameDisplay">Citizen</div>
+                <div class="profile-id" id="userIdDisplay">ID: SEC-000000</div>
+              </div>
+              <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+            </button>
+
+            <div class="dropdown-menu" id="profileDropdown" role="menu">
+              <button class="dropdown-menu-item" role="menuitem" onclick="window.location.href='/citizen/profile'">
+                <i class="fa-solid fa-user"></i> My Profile
+              </button>
+              <button class="dropdown-menu-item" role="menuitem" onclick="switchTab('digital-id')">
+                <i class="fa-solid fa-id-card"></i> Digital ID
+              </button>
+              <button class="dropdown-menu-item" role="menuitem" onclick="switchTab('security')">
+                <i class="fa-solid fa-gear"></i> Settings
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-menu-item logout-item" id="logoutBtnDropdown" role="menuitem">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ── Profile Content ────────────────── -->
+      <div class="profile-container">
+
+        <div class="profile-header">
+          <h1>👤 My Profile</h1>
+          <p>Manage your personal information, security settings, and digital identity.</p>
+        </div>
+
+        <!-- ── Tab Navigation ──────────────── -->
+        <div class="profile-tabs" role="tablist">
+          <button class="profile-tab active" data-tab="profile" role="tab" onclick="switchTab('profile')">
+            <i class="fa-solid fa-user-pen"></i> Profile
+          </button>
+          <button class="profile-tab" data-tab="security" role="tab" onclick="switchTab('security')">
+            <i class="fa-solid fa-shield-halved"></i> Security
+          </button>
+          <button class="profile-tab" data-tab="digital-id" role="tab" onclick="switchTab('digital-id')">
+            <i class="fa-solid fa-id-card"></i> Digital ID
+          </button>
+        </div>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- TAB 1: PROFILE                     -->
+        <!-- ══════════════════════════════════ -->
+        <div class="tab-content active" id="tab-profile">
+
+          <div class="profile-card">
+            <div class="avatar-section">
+              <div class="avatar-large" id="profileAvatar">A</div>
+              <div class="avatar-info">
+                <h4 id="profileName">Citizen</h4>
+                <p id="profileEmail">user@example.com</p>
+                <span class="verified-tag"><i class="fa-solid fa-circle-check"></i> Verified Voter</span>
+              </div>
+            </div>
+
+            <h3>Personal Information</h3>
+            <p class="card-sub">Update your personal details below.</p>
+
+            <div id="profileSuccess" class="form-success">
+              <i class="fa-solid fa-circle-check"></i> <span id="profileSuccessMsg">Profile updated!</span>
+            </div>
+            <div id="profileError" class="form-error">
+              <i class="fa-solid fa-circle-exclamation"></i> <span id="profileErrorMsg">Error</span>
+            </div>
+
+            <form id="profileForm">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label for="pfName">Full Name</label>
+                  <input id="pfName" type="text" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="pfEmail">Email</label>
+                  <input id="pfEmail" type="email" disabled>
+                </div>
+
+                <div class="form-group">
+                  <label for="pfMobile">Mobile Number</label>
+                  <input id="pfMobile" type="tel" placeholder="Enter mobile number">
+                </div>
+
+                <div class="form-group">
+                  <label for="pfDob">Date of Birth</label>
+                  <input id="pfDob" type="date">
+                </div>
+
+                <div class="form-group">
+                  <label for="pfGender">Gender</label>
+                  <select id="pfGender">
+                    <option value="">Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                    <option value="prefer-not-to-say">Prefer not to say</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="pfHouse">House / Flat Number</label>
+                  <input id="pfHouse" type="text" placeholder="e.g. 42">
+                </div>
+
+                <div class="form-group">
+                  <label for="pfStreet">Street / Area</label>
+                  <input id="pfStreet" type="text" placeholder="Street or locality">
+                </div>
+
+                <div class="form-group">
+                  <label for="pfCity">City / Town</label>
+                  <input id="pfCity" type="text" placeholder="Your city">
+                </div>
+
+                <div class="form-group">
+                  <label for="pfDistrict">District</label>
+                  <input id="pfDistrict" type="text" placeholder="District">
+                </div>
+
+                <div class="form-group">
+                  <label for="pfState">State</label>
+                  <select id="pfState">
+                    <option value="">Select State</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Assam">Assam</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Uttarakhand">Uttarakhand</option>
+                    <option value="West Bengal">West Bengal</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="pfPincode">Pincode</label>
+                  <input id="pfPincode" type="text" placeholder="6-digit pincode" maxlength="6">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-save" id="profileSaveBtn">
+                  <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                </button>
+                <button type="button" class="btn-cancel" onclick="loadProfile()">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- TAB 2: SECURITY                    -->
+        <!-- ══════════════════════════════════ -->
+        <div class="tab-content" id="tab-security">
+
+          <div class="profile-card">
+            <h3>🔑 Change Password</h3>
+            <p class="card-sub">Update your account password. You'll need to enter your current password first.</p>
+
+            <div id="pwSuccess" class="form-success">
+              <i class="fa-solid fa-circle-check"></i> <span id="pwSuccessMsg">Password changed!</span>
+            </div>
+            <div id="pwError" class="form-error">
+              <i class="fa-solid fa-circle-exclamation"></i> <span id="pwErrorMsg">Error</span>
+            </div>
+
+            <form id="passwordForm">
+              <div class="password-group">
+                <div class="form-group">
+                  <label for="currentPassword">Current Password</label>
+                  <div class="password-input-wrap">
+                    <input id="currentPassword" type="password" placeholder="Enter current password" required minlength="6">
+                    <i class="fa-regular fa-eye" onclick="togglePw('currentPassword', this)"></i>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top:16px;">
+                  <label for="newPassword">New Password</label>
+                  <div class="password-input-wrap">
+                    <input id="newPassword" type="password" placeholder="Enter new password (min 6 chars)" required minlength="6">
+                    <i class="fa-regular fa-eye" onclick="togglePw('newPassword', this)"></i>
+                  </div>
+                  <div class="password-hint">At least 6 characters. Use a mix of letters, numbers, and symbols.</div>
+                  <div class="password-strength"><div class="strength-fill" id="pwStrength"></div></div>
+                </div>
+
+                <div class="form-group" style="margin-top:16px;">
+                  <label for="confirmPassword">Confirm Password</label>
+                  <div class="password-input-wrap">
+                    <input id="confirmPassword" type="password" placeholder="Re-enter new password" required>
+                    <i class="fa-regular fa-eye" onclick="togglePw('confirmPassword', this)"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-save" id="pwSaveBtn">
+                  <i class="fa-solid fa-check"></i> Update Password
+                </button>
+                <button type="button" class="btn-cancel" onclick="document.getElementById('passwordForm').reset()">Clear</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- TAB 3: DIGITAL ID                  -->
+        <!-- ══════════════════════════════════ -->
+        <div class="tab-content" id="tab-digital-id">
+
+          <div class="digital-id-full">
+            <div class="did-header">
+              <h2>🏛️ Digital Identity Card</h2>
+              <span class="did-badge"><i class="fa-solid fa-circle-check"></i> VERIFIED</span>
+            </div>
+
+            <div class="did-body">
+              <div class="did-field">
+                <div class="did-label">Full Name</div>
+                <div class="did-value" id="didName">—</div>
+              </div>
+              <div class="did-field">
+                <div class="did-label">Voter ID</div>
+                <div class="did-value" id="didVoterId">—</div>
+              </div>
+              <div class="did-field">
+                <div class="did-label">Date of Birth</div>
+                <div class="did-value" id="didDob">—</div>
+              </div>
+              <div class="did-field">
+                <div class="did-label">Gender</div>
+                <div class="did-value" id="didGender">—</div>
+              </div>
+              <div class="did-field did-full-width">
+                <div class="did-label">Address</div>
+                <div class="did-value" id="didAddress">—</div>
+              </div>
+              <div class="did-field">
+                <div class="did-label">Constituency</div>
+                <div class="did-value" id="didConstituency">—</div>
+              </div>
+              <div class="did-field">
+                <div class="did-label">State</div>
+                <div class="did-value" id="didState">—</div>
+              </div>
+            </div>
+
+            <div class="did-footer">
+              <span>SecureVote · Digital Identity</span>
+              <div class="did-qr-placeholder">
+                <i class="fa-solid fa-qrcode"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Footer ─────────────────────────── -->
+      <footer class="dashboard-footer">
+        <span class="footer-copy">SecureVote &copy; 2026</span>
+        <div class="footer-links">
+          <a href="#" onclick="event.preventDefault(); showToast('📜 Privacy policy coming soon', 'info')">Privacy Policy</a>
+          <span class="footer-divider"></span>
+          <a href="#" onclick="event.preventDefault(); showToast('📋 Terms coming soon', 'info')">Terms</a>
+          <span class="footer-divider"></span>
+          <a href="#" onclick="event.preventDefault(); showToast('🆘 Support coming soon', 'info')">Support</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+  <!-- 🍞 TOAST                               -->
+  <!-- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ -->
+
+  <div class="toast-container">
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+  <script>
+    // ════════════════════════════════════════════════
+    // 👤 PROFILE PAGE — State & Initialization
+    // ════════════════════════════════════════════════
+
+    let userData = null;
+
+    // ── Auth check ────────────────────────────────
+    const token = localStorage.getItem("token");
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+
+    if (!token || !user) {
+      window.location.href = "/citizen/login";
+    }
+
+    // ── Toast (reuse from dashboard.js) ────────────
+    function showToast(msg, type) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.className = "toast " + (type || "success");
+      t.classList.add("show");
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.remove("show"), 3500);
+    }
+
+    // ── API helper ────────────────────────────────
+    async function apiCall(url, options = {}) {
+      const headers = {
+        "Content-Type": "application/json",
+        ...options.headers,
+        Authorization: `Bearer ${token}`,
+      };
+      const response = await fetch(url, { ...options, headers });
+      let data;
+      try { data = await response.json(); }
+      catch { data = { message: "Unexpected server response" }; }
+      if (!response.ok) throw new Error(data.message || "Something went wrong");
+      return data;
+    }
+
+    // ── Tab switching ─────────────────────────────
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".profile-tab").forEach(el => el.classList.remove("active"));
+
+      document.getElementById("tab-" + tab).classList.add("active");
+      document.querySelector(`.profile-tab[data-tab="${tab}"]`).classList.add("active");
+
+      // Update URL hash
+      window.location.hash = tab;
+
+      // Hide errors/success between tab switches
+      document.querySelectorAll(".form-success, .form-error").forEach(el => el.classList.remove("show"));
+    }
+
+    // ── Load profile data ─────────────────────────
+    async function loadProfile() {
+      try {
+        const data = await apiCall("/api/auth/me");
+        userData = data.user;
+
+        // Fill profile form
+        document.getElementById("pfName").value = userData.name || "";
+        document.getElementById("pfEmail").value = userData.email || "";
+        document.getElementById("pfMobile").value = userData.mobile || "";
+        document.getElementById("pfDob").value = userData.dateOfBirth
+          ? new Date(userData.dateOfBirth).toISOString().split("T")[0] : "";
+        document.getElementById("pfGender").value = userData.gender || "";
+        document.getElementById("pfHouse").value = userData.houseNumber || "";
+        document.getElementById("pfStreet").value = userData.street || "";
+        document.getElementById("pfCity").value = userData.city || "";
+        document.getElementById("pfDistrict").value = userData.district || "";
+        document.getElementById("pfState").value = userData.state || "";
+        document.getElementById("pfPincode").value = userData.pincode || "";
+
+        // Avatar
+        const letter = (userData.name || "C").charAt(0).toUpperCase();
+        document.getElementById("profileAvatar").textContent = letter;
+        document.getElementById("profileName").textContent = userData.name || "Citizen";
+        document.getElementById("profileEmail").textContent = userData.email || "";
+
+        // Digital ID
+        document.getElementById("didName").textContent = userData.name || "—";
+        document.getElementById("didVoterId").textContent = userData.voterId || "—";
+        document.getElementById("didDob").textContent = userData.dateOfBirth
+          ? new Date(userData.dateOfBirth).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
+          : "—";
+        document.getElementById("didGender").textContent = userData.gender
+          ? userData.gender.charAt(0).toUpperCase() + userData.gender.slice(1) : "—";
+        document.getElementById("didAddress").textContent = [
+          userData.houseNumber, userData.street, userData.city
+        ].filter(Boolean).join(", ") || "—";
+        document.getElementById("didConstituency").textContent = userData.constituency || "—";
+        document.getElementById("didState").textContent = userData.state || "—";
+
+        document.getElementById("profileSuccess").classList.remove("show");
+        document.getElementById("profileError").classList.remove("show");
+
+      } catch (error) {
+        showToast("❌ Failed to load profile: " + error.message, "error");
+      }
+    }
+
+    // ── Profile form submit ───────────────────────
+    document.getElementById("profileForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const successEl = document.getElementById("profileSuccess");
+      const errorEl = document.getElementById("profileError");
+      const btn = document.getElementById("profileSaveBtn");
+
+      const body = {
+        name: document.getElementById("pfName").value.trim(),
+        mobile: document.getElementById("pfMobile").value.trim(),
+        dateOfBirth: document.getElementById("pfDob").value || undefined,
+        gender: document.getElementById("pfGender").value || undefined,
+        houseNumber: document.getElementById("pfHouse").value.trim(),
+        street: document.getElementById("pfStreet").value.trim(),
+        city: document.getElementById("pfCity").value.trim(),
+        district: document.getElementById("pfDistrict").value.trim(),
+        state: document.getElementById("pfState").value || undefined,
+        pincode: document.getElementById("pfPincode").value.trim(),
+      };
+
+      // Remove empty strings so they don't get sent
+      Object.keys(body).forEach(k => { if (body[k] === "") body[k] = undefined; });
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+      try {
+        const data = await apiCall("/api/auth/profile", {
+          method: "PUT",
+          body: JSON.stringify(body),
+        });
+
+        // Update local storage user
+        const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
+        storedUser.name = data.user.name;
+        localStorage.setItem("user", JSON.stringify(storedUser));
+
+        document.getElementById("profileSuccessMsg").textContent = "Profile updated successfully!";
+        successEl.classList.add("show");
+        errorEl.classList.remove("show");
+
+        // Refresh display
+        loadProfile();
+        showToast("✅ Profile updated successfully!");
+      } catch (error) {
+        document.getElementById("profileErrorMsg").textContent = error.message;
+        errorEl.classList.add("show");
+        successEl.classList.remove("show");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Changes';
+      }
+    });
+
+    // ── Password form submit ──────────────────────
+    document.getElementById("passwordForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const successEl = document.getElementById("pwSuccess");
+      const errorEl = document.getElementById("pwError");
+      const btn = document.getElementById("pwSaveBtn");
+
+      const currentPassword = document.getElementById("currentPassword").value;
+      const newPassword = document.getElementById("newPassword").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      // Validation
+      if (!currentPassword) {
+        document.getElementById("pwErrorMsg").textContent = "Please enter your current password";
+        errorEl.classList.add("show");
+        successEl.classList.remove("show");
+        return;
+      }
+
+      if (newPassword.length < 6) {
+        document.getElementById("pwErrorMsg").textContent = "New password must be at least 6 characters";
+        errorEl.classList.add("show");
+        successEl.classList.remove("show");
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        document.getElementById("pwErrorMsg").textContent = "Passwords do not match";
+        errorEl.classList.add("show");
+        successEl.classList.remove("show");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Updating...';
+
+      try {
+        const data = await apiCall("/api/auth/change-password", {
+          method: "PUT",
+          body: JSON.stringify({ currentPassword, newPassword }),
+        });
+
+        // Update stored token
+        localStorage.setItem("token", data.token);
+
+        document.getElementById("pwSuccessMsg").textContent = "✅ Password changed successfully!";
+        successEl.classList.add("show");
+        errorEl.classList.remove("show");
+
+        document.getElementById("passwordForm").reset();
+        document.getElementById("pwStrength").style.width = "0";
+        showToast("✅ Password changed successfully!");
+      } catch (error) {
+        document.getElementById("pwErrorMsg").textContent = error.message;
+        errorEl.classList.add("show");
+        successEl.classList.remove("show");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Update Password';
+      }
+    });
+
+    // ── Password visibility toggle ────────────────
+    function togglePw(inputId, icon) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const type = input.getAttribute("type");
+      if (type === "password") {
+        input.setAttribute("type", "text");
+        icon.classList.replace("fa-eye", "fa-eye-slash");
+      } else {
+        input.setAttribute("type", "password");
+        icon.classList.replace("fa-eye-slash", "fa-eye");
+      }
+    }
+
+    // ── Password strength indicator ───────────────
+    document.getElementById("newPassword").addEventListener("input", function() {
+      const val = this.value;
+      const fill = document.getElementById("pwStrength");
+      if (val.length === 0) {
+        fill.style.width = "0";
+        return;
+      }
+
+      let score = 0;
+      if (val.length >= 6) score += 25;
+      if (val.length >= 10) score += 15;
+      if (/[a-z]/.test(val) && /[A-Z]/.test(val)) score += 20;
+      if (/\d/.test(val)) score += 20;
+      if (/[^a-zA-Z0-9]/.test(val)) score += 20;
+
+      fill.style.width = Math.min(score, 100) + "%";
+      if (score < 30) fill.style.background = "#DC2626";
+      else if (score < 60) fill.style.background = "#F59E0B";
+      else fill.style.background = "#16A34A";
+    });
+
+    // ── Sidebar links for Security & Digital ID ──
+    document.getElementById("sidebarSecurity")?.addEventListener("click", function(e) {
+      e.preventDefault();
+      switchTab("security");
+    });
+    document.getElementById("sidebarDigitalId")?.addEventListener("click", function(e) {
+      e.preventDefault();
+      switchTab("digital-id");
+    });
+
+    // ── Check URL hash on load ────────────────────
+    if (window.location.hash) {
+      const tab = window.location.hash.replace("#tab-", "").replace("#", "");
+      if (["profile", "security", "digital-id"].includes(tab)) {
+        switchTab(tab);
+      }
+    }
+
+    // ── Init ──────────────────────────────────────
+    loadProfile();
+  </script>
+
+</body>
+</html>

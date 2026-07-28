@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Login | SecureVote</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="icon" href="/images/logo.png">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <!-- Right Panel -->
+        <section class="login-right">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="user-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h2>
+                        Login to Your Account
+                    </h2>
+                    <p>
+                        Enter your credentials to continue
+                    </p>
+                </div>
+                <form autocomplete="off" id="loginForm">
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input id="email" type="email" placeholder="Enter your email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="password-box">
+                            <input type="password" id="password" placeholder="Enter your password">
+                            <i class="fa-regular fa-eye" id="togglePassword">
+                            </i>
+                        </div>
+                    </div>
+
+                    <div class="login-options">
+                        <label>
+                            <input type="checkbox">
+                            Remember Me
+                        </label>
+                        <a href="/citizen/forgot-password">
+                            Forgot Password?
+                        </a>
+                    </div>
+
+                    <!-- Error message display -->
+                    <div id="errorMessage" style="display:none; color:#dc3545; margin-bottom:15px; font-size:14px;"></div>
+
+                    <button class="login-button" type="submit">
+                        <i class="fa-solid fa-lock"></i>
+                        Login
+                    </button>
+                </form>
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+                <p class="signup-link">
+                    Don't have an account?
+                    <a href="/citizen/register">
+                        Register Now
+                    </a>
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/js/auth.js"></script>
+    <script>
+        // ─────────────────────────────────────────────
+        // 🔑 Handle Login Form Submission
+        // ─────────────────────────────────────────────
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+            e.preventDefault(); // Stop page from reloading
+
+            const errorEl = document.getElementById("errorMessage");
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            // Basic validation
+            if (!email || !password) {
+                errorEl.textContent = "Please enter both email and password";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            try {
+                // Send login request to our API
+                const response = await fetch("/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                // Safely parse JSON (handles non-JSON responses)
+                let data;
+                try {
+                    data = await response.json();
+                } catch {
+                    data = { message: "Unexpected server response" };
+                }
+
+                if (response.ok) {
+                    // ✅ Save token to localStorage (like a digital ID card)
+                    localStorage.setItem("token", data.token);
+                    localStorage.setItem("user", JSON.stringify(data.user));
+
+                    // Redirect to dashboard based on role
+                    if (data.user.role === "admin") {
+                        window.location.href = "/admin/dashboard";
+                    } else {
+                        window.location.href = "/citizen/dashboard";
+                    }
+                } else {
+                    // ❌ Show error
+                    errorEl.textContent = data.message || "Login failed";
+                    errorEl.style.display = "block";
+                }
+            } catch (error) {
+                errorEl.textContent = "Network error — please check your connection";
+                errorEl.style.display = "block";
+            }
+        });
+    </script>
+</body>
+
+</html>

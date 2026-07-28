@@ -1,0 +1,743 @@
+/* ===========================GOOGLE FONTS=========================== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===========================CSS VARIABLES=========================== */
+:root {
+    --primary-color: #1F5E43;
+    --secondary-color: #F8F6F1;
+    --accent-color: #c58b2a;
+    --text-color: #2E2E2E;
+    --white: #FFFFFF;
+}
+
+/* ===========================RESET=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===========================GLOBAL STYLING=========================== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--secondary-color);
+    color: var(--text-color);
+}
+
+/* ========================= LOGIN PAGE ========================= */
+
+.login-page{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+    animation:bgZoom 15s ease-in-out infinite alternate;
+    background-image:url("/images/left2.png");
+    background-size:cover;
+    background-position:28% center;
+    background-repeat:no-repeat;
+}
+
+/* ========================= REGISTER PAGE BACKGROUND ========================= */
+
+.register-page-bg{
+    background-image:url("/images/register.png");
+    background-position:left center;
+}
+
+@keyframes bgZoom{
+    0%{transform:scale(1);}
+    100%{transform:scale(1.08);}
+}
+
+.login-page.register-page-bg{
+    animation:bgZoom 20s ease-in-out infinite alternate;
+}
+
+.login-bg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:28% center;
+    z-index:1;
+    user-select:none;
+    pointer-events:none;
+}
+
+
+/* ========================= RIGHT PANEL ========================= */
+
+.login-right{
+    position:absolute;
+    top:50%;
+    right:6%;
+    transform:translateY(-50%);
+    z-index:5;
+}
+
+/* ========================= LOGIN CARD ========================= */
+
+.login-card{
+    width:430px;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    padding:50px;
+    border:1px solid rgba(255,255,255,.65);
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.12),
+        0 10px 25px rgba(0,0,0,.05);
+}
+
+.login-card:hover {
+    transform: translateY(-4px);
+}
+
+/* ========================= LOGIN CARD HEADER ========================= */
+
+.login-card h2 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* User Icon */
+
+.user-icon{
+    width:72px;
+    height:72px;
+    margin:0 auto 18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:2px solid rgba(31,94,67,.1);
+    background:rgba(31,94,67,.06);
+    border-radius:50%;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.8),
+        0 8px 20px rgba(31,94,67,.08);
+    margin:0 auto 20px;
+    transition:.35s ease;
+
+}
+
+.user-icon i{
+    font-size:30px;
+    color:#1F5E43;
+}
+
+.login-header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.user-icon:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:
+        0 12px 30px rgba(31,94,67,.12);
+}
+
+/* ========================= INPUT GROUP ========================= */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 17px 20px;
+    border: 2px solid #E5E5E5;
+    border-radius: 14px;
+    background: white;
+    font-size: 15px;
+    outline: none;
+    transition: .3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(31, 94, 67, .12);
+}
+
+.divider::before,
+.divider::after {
+
+    background: #ececec;
+
+}
+
+/* ========================= PASSWORD BOX ========================= */
+
+.password-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-box input {
+    width: 100%;
+    padding-right: 50px;
+}
+
+.password-box i {
+    position: absolute;
+    right: 18px;
+    color: #888;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.password-box i:hover {
+    color: var(--primary-color);
+}
+
+/* ========================= LOGIN OPTIONS ========================= */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 22px 0 30px;
+    font-size: 15px;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.login-options input {
+    accent-color: var(--primary-color);
+}
+
+.login-options a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+/* ========================= LOGIN BUTTON ========================= */
+
+.login-button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 16px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-button:hover {
+    background: #174a34;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(31, 94, 67, .25);
+}
+
+/* ========================= DIVIDER ========================= */
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 35px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+}
+
+.divider span {
+    margin: 0 15px;
+    color: #888;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.signup-link a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════════ */
+/* 🪟 REGISTER CARD — Multi-Step             */
+/* ═══════════════════════════════════════════ */
+
+/* Position the card a bit more left for extra space */
+.register-right{
+    right:5%;
+}
+
+.register-card{
+    width:500px;
+    padding:40px 45px 45px;
+    border-radius:28px;
+    transition:.4s cubic-bezier(.4,0,.2,1);
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+.register-card::-webkit-scrollbar{
+    width:4px;
+}
+
+.register-card::-webkit-scrollbar-thumb{
+    background:rgba(31,94,67,.2);
+    border-radius:10px;
+}
+
+/* ═══════════════════════════════════════════ */
+/* 📊 PROGRESS STEPS                          */
+/* ═══════════════════════════════════════════ */
+
+.progress-steps{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:30px;
+    padding:0 5px;
+}
+
+.step-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    position:relative;
+    z-index:2;
+}
+
+.step-circle{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+    font-weight:600;
+    transition:.4s cubic-bezier(.4,0,.2,1);
+    background:#E8E8E8;
+    color:#999;
+    border:2px solid transparent;
+}
+
+.step-item.active .step-circle{
+    background:#C58B2A;
+    color:#fff;
+    box-shadow:0 6px 20px rgba(197,139,42,.25);
+    transform:scale(1.1);
+}
+
+.step-item.completed .step-circle{
+    background:#1F5E43;
+    color:#fff;
+    border-color:#1F5E43;
+}
+
+.step-item.completed .step-circle i{
+    color:#fff;
+}
+
+.step-label{
+    font-size:11px;
+    font-weight:500;
+    color:#999;
+    transition:.3s;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.step-item.active .step-label{
+    color:#1F5E43;
+    font-weight:600;
+}
+
+.step-item.completed .step-label{
+    color:#1F5E43;
+}
+
+.step-line{
+    flex:1;
+    height:2px;
+    background:#E8E8E8;
+    margin:0 6px;
+    margin-bottom:24px;
+    transition:.4s;
+    border-radius:4px;
+    max-width:60px;
+}
+
+.step-line.completed{
+    background:#1F5E43;
+}
+
+/* ═══════════════════════════════════════════ */
+/* 📦 STEP CONTENT                            */
+/* ═══════════════════════════════════════════ */
+
+.step-content{
+    display:none;
+    animation:fadeSlideIn .45s cubic-bezier(.4,0,.2,1);
+}
+
+.step-content.active{
+    display:block;
+}
+
+@keyframes fadeSlideIn{
+    0%{
+        opacity:0;
+        transform:translateY(18px);
+    }
+    100%{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.step-header{
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.step-header h2{
+    font-size:1.8rem;
+    font-weight:700;
+    color:#1F5E43;
+    margin-bottom:6px;
+}
+
+.step-header p{
+    color:#888;
+    font-size:14px;
+}
+
+/* ═══════════════════════════════════════════ */
+/* 📝 FORM FIELDS                             */
+/* ═══════════════════════════════════════════ */
+
+.form-fields{
+    margin-bottom:8px;
+}
+
+/* Input rows (side by side) */
+.input-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+/* Input with icon wrapper */
+.input-with-icon{
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+
+.input-with-icon > i:first-child{
+    position:absolute;
+    left:16px;
+    color:#aaa;
+    font-size:15px;
+    transition:.3s;
+    pointer-events:none;
+    z-index:2;
+}
+
+.input-with-icon input,
+.input-with-icon select{
+    width:100%;
+    padding:15px 16px 15px 44px;
+    border:2px solid #E5E5E5;
+    border-radius:14px;
+    background:#fff;
+    font-size:14px;
+    font-family:'Poppins',sans-serif;
+    outline:none;
+    transition:.3s;
+    color:#2E2E2E;
+    -webkit-appearance:none;
+    appearance:none;
+}
+
+.input-with-icon select{
+    cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23888' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:calc(100% - 14px) center;
+    padding-right:36px;
+}
+
+.input-with-icon input:focus,
+.input-with-icon select:focus{
+    border-color:#1F5E43;
+    box-shadow:0 0 0 4px rgba(31,94,67,.10);
+}
+
+.input-with-icon input:focus ~ i:first-child,
+.input-with-icon select:focus ~ i:first-child{
+    color:#1F5E43;
+}
+
+.input-with-icon input.error,
+.input-with-icon select.error{
+    border-color:#dc3545;
+    box-shadow:0 0 0 4px rgba(220,53,69,.08);
+}
+
+.field-error{
+    display:none;
+    color:#dc3545;
+    font-size:12px;
+    margin-top:5px;
+    font-weight:500;
+    padding-left:4px;
+}
+
+.field-error.show{
+    display:block;
+}
+
+/* Toggle password icon inside input */
+.toggle-password{
+    position:absolute;
+    right:16px;
+    color:#aaa;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+    z-index:2;
+}
+
+.toggle-password:hover{
+    color:#1F5E43;
+}
+
+/* ═══════════════════════════════════════════ */
+/* ☑️ CHECKBOX GROUP                         */
+/* ═══════════════════════════════════════════ */
+
+.checkbox-group{
+    margin-bottom:14px;
+}
+
+.checkbox-label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14px;
+    color:#555;
+    cursor:pointer;
+    line-height:1.5;
+}
+
+.checkbox-label input[type="checkbox"]{
+    width:18px;
+    height:18px;
+    accent-color:#1F5E43;
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.checkbox-label a{
+    color:#1F5E43;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.checkbox-label a:hover{
+    text-decoration:underline;
+}
+
+/* ═══════════════════════════════════════════ */
+/* 🔘 STEP BUTTONS                           */
+/* ═══════════════════════════════════════════ */
+
+.step-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+}
+
+.step-buttons .login-button,
+.step-content > .login-button.step-next{
+    flex:1;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+.btn-secondary{
+    background:#fff !important;
+    color:#1F5E43 !important;
+    border:2px solid #1F5E43 !important;
+    flex:1 !important;
+    padding:15px 24px !important;
+}
+
+.btn-secondary:hover{
+    background:#f5f5f5 !important;
+    transform:translateY(-2px) !important;
+    box-shadow:0 8px 25px rgba(31,94,67,.12) !important;
+}
+
+.btn-submit{
+    padding:18px 20px !important;
+    font-size:15px !important;
+    letter-spacing:.3px;
+}
+
+/* ═══════════════════════════════════════════ */
+/* ✅ SUCCESS TOAST                           */
+/* ═══════════════════════════════════════════ */
+
+.success-toast{
+    position:fixed;
+    top:30px;
+    left:50%;
+    transform:translateX(-50%) translateY(-20px);
+    background:#1F5E43;
+    color:#fff;
+    padding:16px 32px;
+    border-radius:16px;
+    font-size:15px;
+    font-weight:500;
+    box-shadow:0 15px 40px rgba(31,94,67,.25);
+    z-index:9999;
+    opacity:0;
+    transition:.4s cubic-bezier(.4,0,.2,1);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    pointer-events:none;
+}
+
+.success-toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* ═══════════════════════════════════════════ */
+/* ❌ ERROR MESSAGE                           */
+/* ═══════════════════════════════════════════ */
+
+#errorMessage{
+    color:#dc3545;
+    background:rgba(220,53,69,.06);
+    border:1px solid rgba(220,53,69,.15);
+    border-radius:12px;
+    padding:12px 16px;
+    font-size:13px;
+    font-weight:500;
+    margin-bottom:16px;
+    text-align:center;
+}
+
+/* ═══════════════════════════════════════════ */
+/* 📱 RESPONSIVE                             */
+/* ═══════════════════════════════════════════ */
+
+@media(max-width:1024px){
+    .register-right{
+        right:3%;
+    }
+    .register-card{
+        width:460px;
+        padding:35px;
+    }
+}
+
+@media(max-width:768px){
+    .register-right{
+        right:50%;
+        transform:translate(50%,-50%);
+        width:92%;
+    }
+    .register-card{
+        width:100%;
+        padding:30px 24px;
+    }
+    .input-row{
+        grid-template-columns:1fr;
+        gap:0;
+    }
+    .register-card h2{
+        font-size:1.5rem;
+    }
+    .step-circle{
+        width:34px;
+        height:34px;
+        font-size:13px;
+    }
+    .step-label{
+        font-size:10px;
+    }
+    .step-line{
+        max-width:35px;
+    }
+    .step-buttons{
+        flex-direction:column;
+    }
+    .btn-secondary{
+        order:2;
+    }
+}
+
+@media(max-width:480px){
+    .register-card{
+        padding:24px 18px;
+    }
+    .step-line{
+        max-width:20px;
+    }
+    .register-card h2{
+        font-size:1.3rem;
+    }
+}
